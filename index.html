@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07090d">
+<meta name="description" content="NEKO FORGE — преврати любой HTML в приложение для ПК: окно, иконка .ico, установщик и portable .exe. Работает полностью в браузере, файлы никуда не отправляются.">
+<title>NEKO FORGE — преврати HTML в приложение для ПК (.exe)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090d'/%3E%3Cpath d='M14 30 L18 10 L30 22 Z M50 30 L46 10 L34 22 Z' fill='%23ffb300'/%3E%3Ccircle cx='32' cy='36' r='18' fill='%23ffb300'/%3E%3Ccircle cx='25' cy='34' r='3' fill='%2307090d'/%3E%3Ccircle cx='39' cy='34' r='3' fill='%2307090d'/%3E%3Cpath d='M28 42 q4 4 8 0' stroke='%2307090d' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg0:#07090d;--bg1:#0d1117;--bg2:#131a22;--bg3:#1b242e;--bg4:#232f3b;
+--line:#26313d;--line2:#374553;--txt:#e9eef4;--dim:#9aa8b6;--mute:#7f8c99;
+--amber:#ffb300;--orange:#ff7a1a;--red:#ff4438;--blue:#3fa4ff;--cyan:#2fe0d0;--mag:#ff4fa0;--acid:#a8e830;--green:#3fd68c;
+--acc:#ffb300;--acc2:#ff7a1a;--onacc:#171104;
+--fd:'Russo One','Arial Black',sans-serif;--fh:'Oswald','Arial Narrow',sans-serif;--fb:'Inter','Segoe UI',system-ui,sans-serif;--fm:'JetBrains Mono',ui-monospace,Consolas,monospace;
+--skew:-8deg;--nav:58px;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+*{scrollbar-width:thin;scrollbar-color:var(--acc2) var(--bg1)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg1)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--acc),var(--acc2));border-radius:8px;border:2px solid var(--bg1)}
+::-webkit-scrollbar-thumb:hover{background:var(--acc)}
+::selection{background:color-mix(in srgb,var(--acc) 40%,transparent);color:#fff}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{min-height:100%}
+body{font:400 14px/1.5 var(--fb);color:var(--txt);background:var(--bg0);overflow-x:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--txt);background:none;border:0;outline:none;min-width:0}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+img{display:block;max-width:100%}
+.hidden{display:none!important}
+svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;display:inline-block;vertical-align:-.12em}
+.ic{display:inline-flex;align-items:center;justify-content:center;font-style:normal;flex:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+code,.mono{font-family:var(--fm)}
+/* фон */
+#bgfx{position:fixed;inset:0;z-index:0;pointer-events:none}
+#bgfx .g{position:absolute;inset:0;background:radial-gradient(1100px 620px at 88% -12%,rgba(255,122,26,.13),transparent 60%),radial-gradient(900px 700px at -12% 108%,rgba(63,164,255,.10),transparent 55%),radial-gradient(700px 500px at 55% 118%,rgba(255,79,160,.06),transparent 60%),linear-gradient(163deg,#0a0d12,#07090d 46%,#0b0f15)}
+#bgfx .grid{position:absolute;inset:0;opacity:.5;background:linear-gradient(rgba(63,164,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(63,164,255,.045) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(120% 90% at 50% 30%,#000 40%,transparent 90%)}
+#bgfx .lines{position:absolute;inset:-220px;background:repeating-linear-gradient(115deg,transparent 0 150px,rgba(255,179,0,.035) 150px 153px,transparent 153px 330px,rgba(47,224,208,.025) 330px 332px);animation:drift 80s linear infinite}
+#bgfx .grain{position:absolute;inset:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+#bgfx .vig{position:absolute;inset:0;background:radial-gradient(125% 95% at 50% 38%,transparent 55%,rgba(0,0,0,.6))}
+@keyframes drift{to{transform:translateX(660px)}}
+@keyframes pop{from{opacity:0;transform:scale(.95) translateY(12px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+@keyframes pulse{50%{opacity:.55}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{50%{opacity:.25}}
+@keyframes eqb{to{height:100%}}
+/* кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 12.5px var(--fh);letter-spacing:.1em;text-transform:uppercase;padding:11px 19px;border-radius:9px;transform:skewX(var(--skew));border:1px solid var(--line2);background:var(--bg3);color:var(--txt);transition:.16s cubic-bezier(.22,1,.36,1);white-space:nowrap}
+.btn>*{transform:skewX(calc(var(--skew)*-1))}
+.btn:hover{border-color:var(--acc);color:var(--acc);transform:skewX(var(--skew)) translateY(-2px)}
+.btn:active{transform:skewX(var(--skew)) scale(.97)}
+.btn.acc{background:linear-gradient(120deg,var(--acc),var(--acc2));color:var(--onacc);border-color:transparent;box-shadow:0 6px 22px color-mix(in srgb,var(--acc) 32%,transparent)}
+.btn.acc:hover{filter:brightness(1.12);color:var(--onacc);box-shadow:0 9px 28px color-mix(in srgb,var(--acc) 45%,transparent)}
+.btn.blue{background:linear-gradient(120deg,var(--blue),#2f7bff);color:#04101e;border-color:transparent}
+.btn.blue:hover{color:#04101e;filter:brightness(1.12)}
+.btn.danger{border-color:color-mix(in srgb,var(--red) 55%,var(--line));color:var(--red)}
+.btn.danger:hover{background:color-mix(in srgb,var(--red) 15%,var(--bg3));border-color:var(--red)}
+.btn.sm{padding:7px 13px;font-size:11px}
+.btn:disabled{opacity:.45;pointer-events:none}
+.btn .spin{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;animation:spin .7s linear infinite}
+.ibtn{width:36px;height:36px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-size:17px;color:var(--dim);transition:.15s;flex:none}
+.ibtn:hover{background:var(--bg3);color:var(--acc)}
+.ibtn.on{color:var(--acc)}
+.hz{height:4px;background:repeating-linear-gradient(-45deg,var(--acc) 0 9px,#141920 9px 18px);border-radius:2px;opacity:.85}
+.chip{display:inline-flex;align-items:center;gap:6px;font:600 9.5px var(--fh);letter-spacing:.15em;text-transform:uppercase;padding:4px 10px;border-radius:7px;border:1px solid var(--line2);color:var(--dim);background:var(--bg2)}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.ok{color:var(--green);border-color:color-mix(in srgb,var(--green) 45%,transparent);background:color-mix(in srgb,var(--green) 9%,transparent)}
+.chip.warn{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 45%,transparent);background:color-mix(in srgb,var(--amber) 9%,transparent)}
+.chip.info{color:var(--blue);border-color:color-mix(in srgb,var(--blue) 45%,transparent);background:color-mix(in srgb,var(--blue) 9%,transparent)}
+.chip.mag{color:var(--mag);border-color:color-mix(in srgb,var(--mag) 45%,transparent);background:color-mix(in srgb,var(--mag) 9%,transparent)}
+/* поля */
+.fld{margin-bottom:11px}
+.fld label{display:flex;align-items:center;justify-content:space-between;font:600 10px var(--fh);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:5px}
+.fld label b{color:var(--acc);font-family:var(--fm);letter-spacing:0;font-size:11px}
+.fld input[type=text],.fld input[type=number],.fld select,.fld textarea{display:block;width:100%;min-height:38px;background:#080b10;border:1px solid var(--line2);border-radius:9px;padding:8px 11px;font:500 13.5px/1.35 var(--fb);color:var(--txt);transition:.15s}
+.fld select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%239aa8b6' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding-right:28px;cursor:pointer}
+.fld textarea{resize:vertical;min-height:60px;font-size:12.5px}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 16%,transparent)}
+.fld input::placeholder,.fld textarea::placeholder{color:#5f6c7b}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--acc) var(--p,50%),var(--bg4) var(--p,50%));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:var(--acc);border:3px solid var(--bg0);box-shadow:0 0 10px color-mix(in srgb,var(--acc) 60%,transparent);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--acc);border:3px solid var(--bg0);cursor:pointer}
+input[type=color]{width:38px;height:32px;padding:2px;background:#080b10;border:1px solid var(--line2);border-radius:8px;cursor:pointer}
+.sw{position:relative;width:38px;height:21px;flex:none;cursor:pointer;display:inline-block}
+.sw input{position:absolute;opacity:0;inset:0;cursor:pointer;z-index:2}
+.sw i{position:absolute;inset:0;border-radius:12px;background:var(--bg4);border:1px solid var(--line2);transition:.18s}
+.sw i::after{content:"";position:absolute;left:2px;top:2px;width:15px;height:15px;border-radius:50%;background:var(--mute);transition:.18s}
+.sw input:checked+i{background:linear-gradient(120deg,var(--acc),var(--acc2));border-color:transparent}
+.sw input:checked+i::after{left:19px;background:var(--onacc)}
+.trow{display:flex;align-items:center;gap:10px;padding:7px 2px;border-bottom:1px dashed #1c2530}
+.trow:last-child{border-bottom:0}
+.trow .ic{font-size:15px;color:var(--dim);width:20px}
+.trow b{flex:1;font-size:12.5px;font-weight:500;min-width:0}
+.trow small{display:block;color:var(--mute);font-size:10.5px;font-weight:400;line-height:1.4}
+/* навигация */
+#nav{position:fixed;top:0;left:0;right:0;z-index:100;height:calc(var(--nav) + var(--st));padding:var(--st) 18px 0;display:flex;align-items:center;gap:14px;background:color-mix(in srgb,var(--bg0) 86%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+#nav::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:linear-gradient(90deg,var(--acc),var(--orange) 30%,transparent 55%,var(--blue));opacity:.7;pointer-events:none}
+.logo{display:flex;align-items:center;gap:10px;user-select:none;cursor:pointer;flex:none}
+.logo .mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(140deg,var(--acc),var(--acc2));display:grid;place-items:center;color:var(--onacc);font-size:19px;box-shadow:0 4px 16px color-mix(in srgb,var(--acc) 40%,transparent);transform:skewX(var(--skew))}
+.logo .mark>*{transform:skewX(calc(var(--skew)*-1))}
+.logo .word{font:400 17px/1 var(--fd);transform:skewX(var(--skew));background:linear-gradient(100deg,var(--acc),var(--acc2) 60%,var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo small{display:block;font:600 7.5px var(--fh);letter-spacing:.4em;color:var(--mute);text-transform:uppercase;margin-top:2px}
+.nav-links{display:flex;gap:3px;margin-left:8px}
+.nav-links a{font:600 11px var(--fh);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);padding:8px 13px;border-radius:8px;border:1px solid transparent;transition:.15s}
+.nav-links a:hover{color:var(--txt);background:var(--bg2);text-decoration:none}
+.nav-links a.on{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 35%,transparent);background:color-mix(in srgb,var(--acc) 9%,transparent)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+#sndBtn{position:relative}
+#sndBtn .bars{display:flex;align-items:flex-end;gap:2px;height:13px}
+#sndBtn .bars i{width:3px;background:currentColor;height:30%;animation:eqb .8s ease-in-out infinite alternate;border-radius:1px}
+#sndBtn .bars i:nth-child(2){animation-delay:.15s}#sndBtn .bars i:nth-child(3){animation-delay:.3s}
+#sndBtn.off .bars i{animation-play-state:paused;height:22%}
+/* layout */
+main{position:relative;z-index:1;padding-top:calc(var(--nav) + var(--st))}
+section{scroll-margin-top:calc(var(--nav) + 14px)}
+.wrap{max-width:1560px;margin:0 auto;padding:0 18px}
+/* hero */
+#hero{padding:34px 0 20px}
+.hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:26px;align-items:center}
+.hero-copy h1{font:400 clamp(28px,4.2vw,50px)/1.06 var(--fd);transform:skewX(var(--skew));letter-spacing:.01em}
+.hero-copy h1 .g{background:linear-gradient(100deg,var(--acc),var(--orange) 45%,var(--mag));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-copy h1 .b{background:linear-gradient(100deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-copy p{color:var(--dim);font-size:14.5px;line-height:1.65;margin-top:13px;max-width:640px}
+.hero-copy p b{color:var(--txt)}
+.hero-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
+.pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.pstep{position:relative;background:linear-gradient(160deg,var(--bg3),var(--bg2));border:1px solid var(--line2);border-radius:13px;padding:13px 12px 11px;overflow:hidden;animation:rise .6s cubic-bezier(.22,1,.36,1) backwards}
+.pstep:nth-child(2){animation-delay:.08s}.pstep:nth-child(3){animation-delay:.16s}.pstep:nth-child(4){animation-delay:.24s}
+.pstep::after{content:"";position:absolute;right:-20px;bottom:-20px;width:66px;height:66px;background:radial-gradient(closest-side,var(--pc,var(--acc)),transparent 70%);opacity:.2}
+.pstep .n{font:400 11px var(--fd);color:var(--pc,var(--acc));letter-spacing:.1em}
+.pstep .ic{font-size:21px;color:var(--pc,var(--acc));margin:6px 0 5px}
+.pstep b{display:block;font:600 11px var(--fh);letter-spacing:.12em;text-transform:uppercase}
+.pstep small{display:block;color:var(--mute);font-size:10.5px;line-height:1.45;margin-top:3px}
+.pstep .arr{position:absolute;right:-7px;top:50%;transform:translateY(-50%);color:var(--line2);font-size:15px;z-index:2}
+/* workbench */
+#forge{padding:8px 0 30px}
+.bench{display:grid;grid-template-columns:296px minmax(0,1fr) 342px;gap:14px;align-items:start}
+.panel{background:linear-gradient(170deg,var(--bg2),var(--bg1));border:1px solid var(--line2);border-radius:16px;overflow:hidden;position:relative;animation:rise .55s cubic-bezier(.22,1,.36,1) backwards}
+.panel::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:repeating-linear-gradient(-45deg,var(--pc,var(--acc)) 0 9px,#141920 9px 18px);opacity:.8;z-index:2}
+.panel-h{display:flex;align-items:center;gap:9px;padding:13px 14px 10px;border-bottom:1px solid var(--line)}
+.panel-h .ic{font-size:16px;color:var(--pc,var(--acc))}
+.panel-h h2{flex:1;font:600 12px var(--fh);letter-spacing:.22em;text-transform:uppercase;min-width:0}
+.panel-h .chip{flex:none}
+.panel-b{padding:12px 14px 14px}
+.p-left{animation-delay:.05s}.p-center{animation-delay:.12s}.p-right{animation-delay:.19s}
+/* dropzone */
+#drop{border:2px dashed var(--line2);border-radius:13px;padding:20px 14px;text-align:center;cursor:pointer;transition:.18s;background:radial-gradient(240px 130px at 50% 0%,color-mix(in srgb,var(--acc) 7%,transparent),transparent);position:relative}
+#drop:hover,#drop.over{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 9%,var(--bg1));transform:translateY(-2px)}
+#drop.over{box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 18%,transparent)}
+#drop .ic{font-size:30px;color:var(--acc);margin-bottom:7px}
+#drop b{display:block;font:600 12px var(--fh);letter-spacing:.14em;text-transform:uppercase}
+#drop small{display:block;color:var(--mute);font-size:11px;margin-top:4px;line-height:1.5}
+#drop .paw{position:absolute;right:9px;bottom:7px;font-size:15px;color:var(--acc);opacity:.35;transform:rotate(-14deg)}
+/* глобальный оверлей перетаскивания */
+#dropOverlay{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;background:color-mix(in srgb,var(--bg0) 74%,transparent);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .18s}
+#dropOverlay.show{opacity:1}
+#dropOverlay .dz{border:3px dashed var(--acc);border-radius:22px;padding:42px 62px;text-align:center;background:color-mix(in srgb,var(--acc) 8%,var(--bg1));box-shadow:0 0 0 8px color-mix(in srgb,var(--acc) 12%,transparent),0 30px 90px rgba(0,0,0,.6);animation:pop .25s cubic-bezier(.2,1.2,.4,1);max-width:min(560px,88vw)}
+#dropOverlay .dz .ic{font-size:52px;color:var(--acc);animation:pulse 1.2s ease-in-out infinite}
+#dropOverlay .dz b{display:block;font:400 clamp(19px,3vw,26px)/1.2 var(--fd);transform:skewX(var(--skew));margin:12px 0 7px}
+#dropOverlay .dz small{color:var(--dim);font-size:13px;letter-spacing:.05em;line-height:1.6}
+.file-tools{display:flex;gap:6px;margin:10px 0 8px;flex-wrap:wrap}
+.file-tools .btn{flex:1;min-width:0}
+.fsearch{position:relative;margin-bottom:7px}
+.fsearch .ic{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:13px}
+.fsearch input{width:100%;background:#080b10;border:1px solid var(--line);border-radius:9px;padding:7px 10px 7px 30px;font-size:12.5px}
+.fsearch input:focus{border-color:var(--acc)}
+.fsort{display:flex;gap:6px;margin-bottom:8px}
+.fsort select{flex:1;background:#080b10;border:1px solid var(--line);border-radius:8px;padding:6px 26px 6px 9px;font-size:11.5px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%239aa8b6' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;cursor:pointer;color:var(--dim)}
+#fileList{max-height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:3px;margin:0 -4px;padding:0 4px}
+.frow{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:9px;border:1px solid transparent;cursor:pointer;transition:.13s;position:relative}
+.frow:hover{background:var(--bg3)}
+.frow.on{background:color-mix(in srgb,var(--acc) 12%,var(--bg3));border-color:color-mix(in srgb,var(--acc) 32%,transparent)}
+.frow.entry{box-shadow:inset 3px 0 0 var(--acc)}
+.frow.off{opacity:.42}
+.frow .fic{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;font-size:13px;flex:none;background:var(--bg0);border:1px solid var(--line);color:var(--fc,var(--dim))}
+.frow .fm{flex:1;min-width:0}
+.frow b{display:block;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frow small{display:block;color:var(--mute);font-size:10px;font-family:var(--fm)}
+.frow .fa{display:flex;gap:1px;opacity:0;transition:.13s}
+.frow:hover .fa{opacity:1}
+.frow .fa button{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;color:var(--mute);font-size:12px}
+.frow .fa button:hover{background:var(--bg4);color:var(--acc)}
+.frow .fa button.del:hover{color:var(--red)}
+.frow .star{color:var(--acc);font-size:11px;flex:none}
+.proj-stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.pstat{background:var(--bg0);border:1px solid var(--line);border-radius:9px;padding:7px 9px}
+.pstat small{display:block;font:600 8.5px var(--fh);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.pstat b{font:600 13px var(--fm);color:var(--acc)}
+/* preview */
+.stage-wrap{padding:12px 14px 0}
+.stage-bar{display:flex;align-items:center;gap:7px;margin-bottom:9px;flex-wrap:wrap}
+.stage-bar .chip{flex:none}
+.stage-bar .sp{flex:1}
+#stage{position:relative;height:470px;border-radius:13px;border:1px solid var(--line);background:radial-gradient(700px 380px at 50% 0%,#10161e,#080b10 70%),repeating-linear-gradient(45deg,rgba(255,255,255,.014) 0 3px,transparent 3px 9px);overflow:hidden;display:grid;place-items:center}
+#stage .ruler{position:absolute;left:0;right:0;bottom:0;height:22px;display:flex;align-items:center;justify-content:center;gap:8px;font:600 9.5px var(--fm);color:var(--mute);background:linear-gradient(180deg,transparent,rgba(0,0,0,.4));pointer-events:none}
+.appwin{position:relative;border-radius:11px;overflow:hidden;background:#0a0c0f;border:1px solid var(--line2);box-shadow:0 26px 70px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.04);transition:width .25s,height .25s}
+.appwin.frameless{border-radius:9px;box-shadow:0 26px 70px rgba(0,0,0,.7),0 0 26px color-mix(in srgb,var(--acc) 22%,transparent)}
+.appwin .winbar{height:34px;display:flex;align-items:center;gap:8px;padding:0 9px;background:linear-gradient(180deg,#1a222c,#141b23);border-bottom:1px solid #0a0d11;user-select:none}
+.appwin .winbar img{width:16px;height:16px;border-radius:4px}
+.appwin .winbar b{flex:1;font:500 11.5px var(--fb);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appwin .winbar .wd{display:flex;gap:7px}
+.appwin .winbar .wd i{width:11px;height:11px;border-radius:50%;background:var(--bg4);display:block}
+.appwin .winbar .wd i:nth-child(1){background:#3a4551}
+.appwin .winbar .wd i:nth-child(2){background:#3a4551}
+.appwin .winbar .wd i:nth-child(3){background:var(--red)}
+.appwin .winbody{position:relative;overflow:hidden;background:#0a0c0f}
+.appwin iframe{border:0;display:block;transform-origin:top left;background:#0a0c0f}
+.appwin .badges{position:absolute;top:6px;right:6px;display:flex;gap:4px;z-index:5;pointer-events:none}
+.appwin .badges span{font:700 8px var(--fh);letter-spacing:.14em;padding:2px 7px;border-radius:5px;background:rgba(0,0,0,.65);border:1px solid var(--line2);color:var(--acc);text-transform:uppercase}
+/* viewer */
+.viewer{border-top:1px solid var(--line);margin-top:12px}
+.vtabs{display:flex;gap:2px;overflow-x:auto;padding:8px 10px 0;scrollbar-width:none}
+.vtabs::-webkit-scrollbar{height:0}
+.vtabs button{flex:none;font:600 10.5px var(--fm);color:var(--mute);padding:7px 12px;border-radius:8px 8px 0 0;border:1px solid transparent;border-bottom:0;transition:.13s;white-space:nowrap}
+.vtabs button:hover{color:var(--txt);background:var(--bg2)}
+.vtabs button.on{color:var(--acc);background:var(--bg0);border-color:var(--line)}
+.vbody{position:relative;background:var(--bg0);border-top:1px solid var(--line)}
+.vbody pre{margin:0;padding:13px 14px;max-height:330px;overflow:auto;font:400 11.5px/1.6 var(--fm);color:#c7d3de;white-space:pre;tab-size:2}
+.vbody .vmeta{display:flex;align-items:center;gap:8px;padding:7px 12px;border-bottom:1px solid #161d26;font:500 10.5px var(--fm);color:var(--mute)}
+.vbody .vmeta .sp{flex:1}
+.vbody .vmeta button{font:600 9.5px var(--fh);letter-spacing:.12em;text-transform:uppercase;color:var(--acc);padding:4px 9px;border-radius:6px;border:1px solid color-mix(in srgb,var(--acc) 40%,transparent)}
+.vbody .vmeta button:hover{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.tk-k{color:#ff7a1a}.tk-s{color:#a8e830}.tk-c{color:#5f6c7b;font-style:italic}.tk-n{color:#2fe0d0}.tk-f{color:#3fa4ff}.tk-t{color:#ff4fa0}
+/* tree */
+.tree{font:400 11.5px/1.75 var(--fm);color:var(--dim);padding:12px 14px;max-height:330px;overflow:auto}
+.tree .d{color:var(--blue);font-weight:600}
+.tree .f{color:#c7d3de}
+.tree .sz{color:var(--mute);font-size:10px}
+.tree .new{color:var(--acid)}
+/* controls */
+.ctl-group{border:1px solid var(--line);border-radius:12px;background:var(--bg1);padding:11px 12px;margin-bottom:10px}
+.ctl-group>h3{font:600 10px var(--fh);letter-spacing:.24em;text-transform:uppercase;color:var(--acc);display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.ctl-group>h3::after{content:"";flex:1;height:2px;background:repeating-linear-gradient(-45deg,var(--line2) 0 5px,transparent 5px 10px);border-radius:2px}
+.ctl-group>h3 .ic{font-size:13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.range-row{display:flex;align-items:center;gap:9px}
+.range-row input[type=range]{flex:1}
+.range-row .rv{font:600 11px var(--fm);color:var(--acc);width:52px;text-align:right;flex:none}
+.icon-studio{display:flex;gap:11px;align-items:flex-start}
+#iconBig{width:76px;height:76px;border-radius:17px;flex:none;box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08)}
+.icon-sizes{display:flex;gap:5px;align-items:flex-end;margin-top:7px}
+.icon-sizes img{border-radius:4px;image-rendering:auto;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.icon-ctl{flex:1;min-width:0}
+.acc-pick{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.acc-pick button{width:25px;height:25px;border-radius:50%;border:2px solid transparent;transition:.13s}
+.acc-pick button.on{border-color:#fff;transform:scale(1.14);box-shadow:0 0 10px var(--c)}
+.targets{display:flex;flex-direction:column;gap:7px}
+.target{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border:1px solid var(--line2);border-radius:11px;background:var(--bg2);cursor:pointer;transition:.15s;position:relative}
+.target:hover{border-color:var(--acc)}
+.target.on{border-color:color-mix(in srgb,var(--tc,var(--acc)) 55%,transparent);background:color-mix(in srgb,var(--tc,var(--acc)) 8%,var(--bg2))}
+.target .ck{width:19px;height:19px;border-radius:6px;border:2px solid var(--line2);display:grid;place-items:center;font-size:11px;color:transparent;flex:none;margin-top:1px;transition:.13s}
+.target.on .ck{background:var(--tc,var(--acc));border-color:var(--tc,var(--acc));color:var(--onacc)}
+.target .tm{flex:1;min-width:0}
+.target b{display:flex;align-items:center;gap:6px;font:600 11.5px var(--fh);letter-spacing:.1em;text-transform:uppercase}
+.target b .chip{padding:2px 7px;font-size:8px}
+.target small{display:block;color:var(--mute);font-size:10.5px;line-height:1.45;margin-top:2px}
+.actions{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.actions .btn{width:100%}
+.actions .row{display:flex;gap:8px}
+.actions .row .btn{flex:1}
+/* build section */
+#build{padding:34px 0}
+.sec-head{display:flex;align-items:flex-end;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.sec-head h2{font:400 clamp(21px,2.6vw,30px)/1.1 var(--fd);transform:skewX(var(--skew))}
+.sec-head h2 .g{background:linear-gradient(100deg,var(--acc),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-head p{color:var(--dim);font-size:13px;max-width:640px}
+.build-tabs{display:flex;gap:7px;margin-bottom:14px;flex-wrap:wrap}
+.build-tabs button{display:flex;align-items:center;gap:8px;font:600 11.5px var(--fh);letter-spacing:.12em;text-transform:uppercase;padding:10px 16px;border-radius:10px;border:1px solid var(--line2);color:var(--dim);background:var(--bg2);transition:.15s;transform:skewX(var(--skew))}
+.build-tabs button>*{transform:skewX(calc(var(--skew)*-1))}
+.build-tabs button:hover{color:var(--txt);border-color:var(--acc)}
+.build-tabs button.on{color:var(--onacc);background:linear-gradient(120deg,var(--acc),var(--acc2));border-color:transparent}
+.build-body{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;align-items:start}
+.steps{display:flex;flex-direction:column;gap:9px}
+.step{display:flex;gap:12px;background:linear-gradient(160deg,var(--bg2),var(--bg1));border:1px solid var(--line2);border-radius:13px;padding:13px 14px;position:relative;overflow:hidden}
+.step::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--acc),var(--acc2))}
+.step .sn{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:var(--onacc);display:grid;place-items:center;font:400 13px var(--fd);flex:none;transform:skewX(var(--skew))}
+.step .sn>*{transform:skewX(calc(var(--skew)*-1))}
+.step .sm{flex:1;min-width:0}
+.step b{display:block;font-size:13.5px;margin-bottom:3px}
+.step p{color:var(--dim);font-size:12.5px;line-height:1.6}
+.cmd{display:flex;align-items:center;gap:8px;background:#080b10;border:1px solid var(--line2);border-radius:9px;padding:8px 10px;margin-top:8px;font:500 11.5px var(--fm);color:var(--acid);overflow-x:auto}
+.cmd code{flex:1;white-space:pre}
+.cmd button{flex:none;color:var(--mute);font-size:13px;width:26px;height:26px;border-radius:6px;display:grid;place-items:center}
+.cmd button:hover{color:var(--acc);background:var(--bg3)}
+.side-card{background:linear-gradient(165deg,var(--bg2),var(--bg1));border:1px solid var(--line2);border-radius:14px;padding:15px 16px}
+.side-card h3{font:600 12px var(--fh);letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.side-card ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.side-card li{display:flex;gap:9px;font-size:12.5px;color:var(--dim);line-height:1.55}
+.side-card li .ic{color:var(--green);font-size:14px;margin-top:2px}
+.side-card li.warn .ic{color:var(--amber)}
+.side-card li b{color:var(--txt)}
+.size-est{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.size-est div{background:var(--bg0);border:1px solid var(--line);border-radius:10px;padding:9px 11px;text-align:center}
+.size-est small{display:block;font:600 8.5px var(--fh);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.size-est b{font:400 17px var(--fd);color:var(--acc)}
+/* faq */
+#faq{padding:10px 0 44px}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+details.q{background:linear-gradient(160deg,var(--bg2),var(--bg1));border:1px solid var(--line2);border-radius:13px;overflow:hidden;transition:.15s}
+details.q[open]{border-color:color-mix(in srgb,var(--acc) 40%,transparent)}
+details.q summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:13px 15px;font:600 13px var(--fb);user-select:none}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary .ic{color:var(--acc);font-size:15px;transition:transform .2s}
+details.q[open] summary .ic{transform:rotate(90deg)}
+details.q summary span{flex:1}
+details.q .a{padding:0 15px 14px 40px;color:var(--dim);font-size:12.5px;line-height:1.7}
+details.q .a code{background:var(--bg0);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:11px;color:var(--acid)}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:20px 18px calc(20px + var(--sb));display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--mute);font-size:12px;background:var(--bg0)}
+footer .sp{flex:1}
+footer .paw{color:var(--acc);opacity:.6}
+/* toasts */
+#toasts{position:fixed;left:18px;bottom:calc(18px + var(--sb));z-index:1300;display:flex;flex-direction:column;gap:9px;max-width:min(420px,calc(100vw - 36px))}
+.toast{display:flex;align-items:center;gap:11px;background:var(--bg3);border:1px solid var(--line2);border-left:4px solid var(--acc);border-radius:12px;padding:11px 14px;box-shadow:0 14px 40px rgba(0,0,0,.6);animation:tin .25s cubic-bezier(.2,1.2,.4,1);font-size:13px}
+.toast.out{animation:tout .25s forwards}
+.toast .ic{font-size:16px;color:var(--acc)}
+.toast.ok{border-left-color:var(--green)}.toast.ok .ic{color:var(--green)}
+.toast.err{border-left-color:var(--red)}.toast.err .ic{color:var(--red)}
+.toast.info{border-left-color:var(--blue)}.toast.info .ic{color:var(--blue)}
+.toast span{flex:1}
+.toast button{font:600 11px var(--fh);letter-spacing:.12em;text-transform:uppercase;color:var(--acc);padding:5px 9px;border-radius:7px;border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);flex:none}
+.toast button:hover{background:color-mix(in srgb,var(--acc) 15%,transparent)}
+@keyframes tin{from{opacity:0;transform:translateX(-24px)}}
+@keyframes tout{to{opacity:0;transform:translateX(-24px)}}
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}
+.rv.in{opacity:1;transform:none}
+/* адаптив */
+@media (max-width:1280px){.bench{grid-template-columns:270px minmax(0,1fr) 310px}}
+@media (max-width:1100px){
+.bench{grid-template-columns:1fr 1fr}
+.p-center{grid-column:1/-1;order:-1}
+.hero-grid{grid-template-columns:1fr}
+.build-body{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+.nav-links{display:none}
+#nav{padding-left:12px;padding-right:12px;gap:8px}
+.logo small{display:none}
+.wrap{padding:0 12px}
+.bench{grid-template-columns:1fr}
+.pipeline{grid-template-columns:1fr 1fr}
+.pstep .arr{display:none}
+#stage{height:380px}
+.faq-grid{grid-template-columns:1fr}
+.hero-copy h1{font-size:30px}
+#hero{padding:22px 0 14px}
+.btn{min-height:42px}
+.fld input[type=text],.fld input[type=number],.fld select,.fld textarea{font-size:16px}
+.nav-right .btn span{display:none}
+.nav-right .btn{padding:10px 13px}
+#dropOverlay .dz{padding:30px 26px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="bgfx"><div class="g"></div><div class="grid"></div><div class="lines"></div><div class="grain"></div><div class="vig"></div></div>
+<header id="nav">
+<div class="logo" onclick="location.href='#hero'">
+<span class="mark"><svg class="i" viewBox="0 0 24 24"><circle cx="6.5" cy="8.5" r="2.2" fill="currentColor" stroke="none"/><circle cx="12" cy="6.3" r="2.2" fill="currentColor" stroke="none"/><circle cx="17.5" cy="8.5" r="2.2" fill="currentColor" stroke="none"/><path d="M12 11c-3.4 0-6 2.6-6 5.1 0 1.9 1.4 3 3.1 3 1.1 0 1.9-.5 2.9-.5s1.8.5 2.9.5c1.7 0 3.1-1.1 3.1-3C18 13.6 15.4 11 12 11z" fill="currentColor" stroke="none"/></svg></span>
+<span><span class="word">NEKO FORGE</span><small>html → exe · сборка приложений</small></span>
+</div>
+<nav class="nav-links">
+<a href="#forge" data-nav="forge" class="on">Конвертер</a>
+<a href="#build" data-nav="build">Сборка .exe</a>
+<a href="#faq" data-nav="faq">Вопросы</a>
+</nav>
+<div class="nav-right">
+<span class="chip ok" id="readyChip">Проект готов</span>
+<button class="ibtn on" id="sndBtn" title="Звук интерфейса"><span class="bars"><i></i><i></i><i></i></span></button>
+<button class="btn acc" id="navDownload"><svg class="i" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg><span>Скачать проект</span></button>
+</div>
+</header>
+<main>
+<section id="hero"><div class="wrap"><div class="hero-grid">
+<div class="hero-copy rv in">
+<h1>Твой <span class="g">HTML</span> — теперь <span class="b">приложение для ПК</span></h1>
+<p>Закинь <b>любой HTML</b> — панель, игру, лендинг, инструмент — или целую папку с сайтом. Кузница соберёт <b>готовый desktop-проект</b>: окно приложения, иконка, установщик и portable&nbsp;<b>.exe</b>. Скачиваешь архив или папку, запускаешь один скрипт — и приложение живёт на рабочем столе, а не во вкладке браузера.</p>
+<div class="hero-tags">
+<span class="chip ok">Electron · настоящий .exe</span>
+<span class="chip info">Neutralino · лёгкий ~3 МБ</span>
+<span class="chip mag">Быстрый режим · без установки</span>
+<span class="chip warn">Иконка .ico генерируется здесь</span>
+</div>
+</div>
+<div class="pipeline">
+<div class="pstep" style="--pc:var(--amber)"><span class="n">01</span><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 8l5-5 5 5M12 3v12"/></svg></span><b>Загрузи</b><small>HTML-файл или папку проекта</small><span class="arr">›</span></div>
+<div class="pstep" style="--pc:var(--blue)"><span class="n">02</span><span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><b>Настрой</b><small>Окно, иконка, поведение</small><span class="arr">›</span></div>
+<div class="pstep" style="--pc:var(--mag)"><span class="n">03</span><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg></span><b>Скачай</b><small>ZIP-архив или папку</small><span class="arr">›</span></div>
+<div class="pstep" style="--pc:var(--acid)"><span class="n">04</span><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M13 2L3 14h8l-1 8 11-13h-8l0-7z"/></svg></span><b>Собери</b><small>Один скрипт → .exe</small></div>
+</div>
+</div></div></section>
+<section id="forge"><div class="wrap"><div class="bench">
+<!-- ЛЕВАЯ ПАНЕЛЬ: ПРОЕКТ -->
+<div class="panel p-left" style="--pc:var(--blue)">
+<div class="panel-h"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><h2>Проект</h2><span class="chip info" id="projChip">демо</span></div>
+<div class="panel-b">
+<div id="drop" tabindex="0" role="button" aria-label="Загрузить HTML">
+<span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 8l5-5 5 5M12 3v12"/></svg></span>
+<b>Кидай HTML сюда</b>
+<small>файл · несколько файлов · целая папка<br>перетащи в любое место страницы</small>
+<span class="paw"><svg class="i" viewBox="0 0 24 24"><circle cx="6.5" cy="8.5" r="2.2" fill="currentColor" stroke="none"/><circle cx="12" cy="6.3" r="2.2" fill="currentColor" stroke="none"/><circle cx="17.5" cy="8.5" r="2.2" fill="currentColor" stroke="none"/><path d="M12 11c-3.4 0-6 2.6-6 5.1 0 1.9 1.4 3 3.1 3 1.1 0 1.9-.5 2.9-.5s1.8.5 2.9.5c1.7 0 3.1-1.1 3.1-3C18 13.6 15.4 11 12 11z" fill="currentColor" stroke="none"/></svg></span>
+</div>
+<input type="file" id="filePick" multiple hidden>
+<input type="file" id="dirPick" webkitdirectory hidden>
+<div class="file-tools">
+<button class="btn sm" id="pickFiles"><svg class="i" viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 2v7h7"/></svg><span>Файлы</span></button>
+<button class="btn sm" id="pickDir"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Папку</span></button>
+<button class="btn sm" id="loadDemo" title="Загрузить демо-проект"><svg class="i" viewBox="0 0 24 24"><path d="M13 2L3 14h8l-1 8 11-13h-8l0-7z"/></svg><span>Демо</span></button>
+</div>
+<div class="fsearch"><span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><input id="fSearch" placeholder="Поиск по файлам…" autocomplete="off"></div>
+<div class="fsort">
+<select id="fSort"><option value="name">По имени</option><option value="size">По размеру</option><option value="type">По типу</option></select>
+<button class="ibtn" id="clearProj" title="Очистить проект" style="width:32px;height:32px;font-size:14px"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button>
+</div>
+<div id="fileList"></div>
+<div class="proj-stats">
+<div class="pstat"><small>Файлов</small><b id="stFiles">0</b></div>
+<div class="pstat"><small>Размер</small><b id="stSize">0 Б</b></div>
+<div class="pstat"><small>Точка входа</small><b id="stEntry" style="font-size:10.5px;word-break:break-all">—</b></div>
+<div class="pstat"><small>Целей</small><b id="stTargets">3</b></div>
+</div>
+</div>
+</div>
+<!-- ЦЕНТР: ПРЕВЬЮ + КОД -->
+<div class="panel p-center" style="--pc:var(--amber)">
+<div class="panel-h"><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><h2>Окно приложения · живое превью</h2><span class="chip ok" id="pvChip">работает</span></div>
+<div class="stage-wrap">
+<div class="stage-bar">
+<span class="chip info" id="pvSize">1180 × 780</span>
+<span class="chip" id="pvMode">обычное окно</span>
+<span class="sp"></span>
+<button class="btn sm" id="pvReload" title="Перезапустить превью"><svg class="i" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg><span>Перезапуск</span></button>
+<button class="btn sm" id="pvPop" title="Открыть в отдельном окне"><svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg><span>В окне</span></button>
+</div>
+<div id="stage">
+<div class="appwin" id="appwin">
+<div class="winbar" id="winbar"><img id="winIcon" alt=""><b id="winTitle">NEKO App</b><span class="wd"><i></i><i></i><i></i></span></div>
+<div class="winbody" id="winbody"><iframe id="pvFrame" title="Превью приложения" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox"></iframe></div>
+<div class="badges" id="winBadges"></div>
+</div>
+<div class="ruler"><span id="rulerTxt">масштаб 100%</span></div>
+</div>
+</div>
+<div class="viewer">
+<div class="vtabs" id="vtabs"></div>
+<div class="vbody">
+<div class="vmeta"><span id="vPath">main.js</span><span class="sp"></span><span id="vSize"></span><button id="vCopy">Копировать</button></div>
+<pre id="vCode"></pre>
+</div>
+</div>
+</div>
+<!-- ПРАВАЯ ПАНЕЛЬ: ПАРАМЕТРЫ -->
+<div class="panel p-right" style="--pc:var(--mag)">
+<div class="panel-h"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M1 14h6M9 8h6M17 16h6"/></svg></span><h2>Параметры сборки</h2><span class="chip mag">live</span></div>
+<div class="panel-b">
+<div class="ctl-group">
+<h3><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M13 2L3 14h8l-1 8 11-13h-8l0-7z"/></svg></span>Приложение</h3>
+<div class="fld"><label>Название окна <b id="nameLen"></b></label><input type="text" id="cName" maxlength="40" value="NEKO App"></div>
+<div class="two">
+<div class="fld"><label>Имя .exe</label><input type="text" id="cSlug" maxlength="32" value="neko-app"></div>
+<div class="fld"><label>Версия</label><input type="text" id="cVer" maxlength="12" value="1.0.0"></div>
+</div>
+<div class="fld"><label>Автор</label><input type="text" id="cAuthor" maxlength="40" value="RAZOR"></div>
+<div class="fld"><label>Описание</label><textarea id="cDesc" rows="2" maxlength="140">Desktop-приложение из моего HTML: окно, иконка, установщик и portable .exe.</textarea></div>
+<div class="fld"><label>Пресет окна</label><select id="cPreset"><option value="">Свой</option><option value="messenger">Широкое · 1180×780</option><option value="compact">Компакт · 430×680</option><option value="kiosk">Киоск · полный экран</option><option value="widget">Виджет · без рамки</option></select></div>
+</div>
+<div class="ctl-group">
+<h3><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>Окно</h3>
+<div class="fld"><label>Ширина <b id="wVal">1180</b></label><div class="range-row"><input type="range" id="cW" min="360" max="1920" step="10" value="1180"><span class="rv" id="wRv">1180px</span></div></div>
+<div class="fld"><label>Высота <b id="hVal">780</b></label><div class="range-row"><input type="range" id="cH" min="300" max="1200" step="10" value="780"><span class="rv" id="hRv">780px</span></div></div>
+<div class="two">
+<div class="fld"><label>Мин. ширина</label><input type="number" id="cMinW" min="240" max="1600" value="900"></div>
+<div class="fld"><label>Мин. высота</label><input type="number" id="cMinH" min="200" max="1200" value="600"></div>
+</div>
+<div class="trow"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><b>Изменяемый размер</b><label class="sw"><input type="checkbox" id="cResize" checked><i></i></label></div>
+<div class="trow"><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></span><b>Системная рамка<small>заголовок Windows, кнопки свернуть/закрыть</small></b><label class="sw"><input type="checkbox" id="cFrame" checked><i></i></label></div>
+<div class="trow"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></span><b>Развёрнуто при старте</b><label class="sw"><input type="checkbox" id="cMax"><i></i></label></div>
+<div class="trow"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 17v4M8 21h8"/><rect x="2" y="4" width="20" height="13" rx="2"/></svg></span><b>Киоск / полный экран<small>для демо-стендов, выход Alt+F4</small></b><label class="sw"><input type="checkbox" id="cKiosk"><i></i></label></div>
+<div class="trow"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.8V6a3 3 0 0 1 6 0v4.8l2 3.2H7z"/></svg></span><b>Поверх всех окон</b><label class="sw"><input type="checkbox" id="cAot"><i></i></label></div>
+</div>
+<div class="ctl-group">
+<h3><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>Поведение</h3>
+<div class="trow"><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></span><b>Один экземпляр<small>повторный запуск фокусирует окно</small></b><label class="sw"><input type="checkbox" id="cSingle" checked><i></i></label></div>
+<div class="trow"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg></span><b>Ссылки — в браузер<small>http(s) открываются системно</small></b><label class="sw"><input type="checkbox" id="cExt" checked><i></i></label></div>
+<div class="trow"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></span><b>DevTools<small>консоль разработчика в сборке</small></b><label class="sw"><input type="checkbox" id="cDev"><i></i></label></div>
+<div class="trow"><span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>Иконка в трее<small>свернуть в трей вместо закрытия</small></b><label class="sw"><input type="checkbox" id="cTray"><i></i></label></div>
+<div class="trow"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M13 2L3 14h8l-1 8 11-13h-8l0-7z"/></svg></span><b>Автозапуск с Windows</b><label class="sw"><input type="checkbox" id="cAuto"><i></i></label></div>
+<div class="trow"><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg></span><b>Аппаратное ускорение<small>выключи при артефактах GPU</small></b><label class="sw"><input type="checkbox" id="cGpu" checked><i></i></label></div>
+</div>
+<div class="ctl-group">
+<h3><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>Иконка .ico</h3>
+<div class="icon-studio">
+<div>
+<canvas id="iconBig" width="152" height="152"></canvas>
+<div class="icon-sizes" id="iconSizes"></div>
+</div>
+<div class="icon-ctl">
+<div class="fld"><label>Стиль</label><select id="cIconStyle"><option value="mono">Монограмма</option><option value="paw">Лапка</option><option value="ears">Котик</option><option value="bolt">Молния</option></select></div>
+<div class="fld"><label>Буква</label><input type="text" id="cLetter" maxlength="2" value="N"></div>
+<div class="fld"><label>Акцент</label><div class="acc-pick" id="accPick"></div></div>
+<button class="btn sm" id="iconUpload" style="width:100%"><svg class="i" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 8l5-5 5 5M12 3v12"/></svg><span>Своя PNG/SVG</span></button>
+<input type="file" id="iconPick" accept="image/png,image/svg+xml,image/jpeg,image/webp" hidden>
+</div>
+</div>
+</div>
+<div class="ctl-group">
+<h3><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/></svg></span>Цели сборки</h3>
+<div class="targets">
+<div class="target on" data-t="electron" style="--tc:var(--amber)"><span class="ck">✓</span><div class="tm"><b>Electron <span class="chip warn">нужен Node.js</span></b><small>Настоящий .exe: portable + установщик NSIS. Chromium внутри, ~85–110 МБ.</small></div></div>
+<div class="target on" data-t="neutralino" style="--tc:var(--cyan)"><span class="ck">✓</span><div class="tm"><b>Neutralino <span class="chip info">лёгкий</span></b><small>~3 МБ exe на системном WebView2. Сборка через neu CLI.</small></div></div>
+<div class="target on" data-t="quick" style="--tc:var(--mag)"><span class="ck">✓</span><div class="tm"><b>Быстрый режим <span class="chip ok">без установки</span></b><small>Окно приложения через Edge/Chrome --app. Двойной клик — и работает.</small></div></div>
+</div>
+</div>
+<div class="actions">
+<button class="btn acc" id="dlZip"><svg class="i" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg><span>Скачать ZIP-проект</span></button>
+<div class="row">
+<button class="btn blue" id="dlFolder"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>В папку</span></button>
+<button class="btn" id="randBtn" title="Случайный стиль"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h4l10 12h4M3 18h4l3-3.6M14.5 8.6L17 6h4"/><path d="M18 3l3 3-3 3M18 15l3 3-3 3"/></svg><span>Микс</span></button>
+<button class="btn danger" id="resetBtn" title="Сбросить параметры"><svg class="i" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg><span>Сброс</span></button>
+</div>
+</div>
+</div>
+</div>
+</div></div></section>
+<section id="build"><div class="wrap">
+<div class="sec-head rv"><h2>Как получить <span class="g">.exe</span></h2><p>Браузер не компилирует нативные файлы — поэтому кузница отдаёт полностью готовый проект и один скрипт сборки. Выбери цель:</p></div>
+<div class="build-tabs rv">
+<button class="on" data-b="electron"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.5"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(120 12 12)"/></svg><span>Electron · .exe</span></button>
+<button data-b="neutralino"><svg class="i" viewBox="0 0 24 24"><path d="M13 2L3 14h8l-1 8 11-13h-8l0-7z"/></svg><span>Neutralino · лёгкий</span></button>
+<button data-b="quick"><svg class="i" viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z" fill="currentColor" stroke="none"/></svg><span>Быстрый режим</span></button>
+</div>
+<div class="build-body">
+<div class="steps rv" id="buildSteps"></div>
+<div class="rv">
+<div class="side-card">
+<h3><svg class="i" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Честно о процессе</h3>
+<ul>
+<li><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>ZIP полностью готов:</b> твой HTML внутри, main.js, package.json, иконка .ico, скрипты сборки и README на русском.</span></li>
+<li><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>Один скрипт:</b> <code>build-win.bat</code> сам поставит зависимости и соберёт portable + установщик в папку <code>dist/</code>.</span></li>
+<li class="warn"><span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span><span><b>Node.js нужен один раз</b> для Electron-сборки (LTS, nodejs.org). Быстрый режим работает вообще без него.</span></li>
+<li class="warn"><span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span><span><b>SmartScreen:</b> неподписанный exe Windows предупредит — «Подробнее → Выполнить в любом случае». Подпись — опционально.</span></li>
+<li><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>Сеть и CDN:</b> внешние скрипты, шрифты и API работают как в браузере — если сайту нужен интернет, он нужен и приложению.</span></li>
+</ul>
+<div class="size-est">
+<div><small>Electron exe</small><b>~95 МБ</b></div>
+<div><small>Neutralino exe</small><b>~3 МБ</b></div>
+</div>
+</div>
+</div>
+</div>
+</div></section>
+<section id="faq"><div class="wrap">
+<div class="sec-head rv"><h2>Вопросы <span class="g">экипажа</span></h2></div>
+<div class="faq-grid rv">
+<details class="q" open><summary><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span><span>Это настоящий exe или просто ярлык?</span></summary><div class="a">Electron-цель — <b>настоящий исполняемый файл</b>: внутри Chromium + Node, твой HTML грузится как окно программы, есть установщик и portable-версия. Neutralino — тоже настоящий exe, но использует системный WebView2 и весит в разы меньше. «Быстрый режим» — честный ярлык-лаунчер: окно Edge/Chrome без адресной строки, зато работает сразу, без сборки.</div></details>
+<details class="q"><summary><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span><span>У меня один большой HTML-файл. Подойдёт?</span></summary><div class="a">Да. Просто перетащи его в кузницу — в любое место страницы. Все стили, скрипты и SVG внутри файла останутся нетронутыми. Если есть отдельные css/js/картинки — кидай папкой: структура сохранится, пути в превью подменяются автоматически, а в сборке файлы лежат как есть.</div></details>
+<details class="q"><summary><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span><span>Будут работать сеть, звук, уведомления?</span></summary><div class="a">Да: fetch, WebSocket, localStorage, IndexedDB, WebAudio, микрофон и камера работают в Electron как в Chrome. Уведомления и трей — нативные. Разрешения на микрофон/камеру приложение запросит при первом использовании.</div></details>
+<details class="q"><summary><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span><span>Почему exe не скачивается сразу из браузера?</span></summary><div class="a">Компиляция нативного exe требует тулчейна (Node/electron-builder или neu), которого в браузере нет и быть не может. Кузница делает всё, что возможно честно: генерирует полный проект, иконку, конфиги и скрипт — тебе остаётся один двойной клик по <code>build-win.bat</code>.</div></details>
+<details class="q"><summary><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span><span>А macOS и Linux?</span></summary><div class="a">Electron-проект кроссплатформенный: на mac команда <code>npx electron-builder --mac</code>, на Linux <code>--linux</code> (AppImage/deb). Иконка png уже в комплекте. Конфиг Windows в архиве настроен полностью.</div></details>
+<details class="q"><summary><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></span><span>Данные приложения сохранятся?</span></summary><div class="a">Всё, что хранится на сервере, не зависит от оболочки. Локальный кэш (localStorage/IndexedDB) в приложении отдельный от браузерного: при первом запуске данные подтянутся с сервера, как на новом устройстве.</div></details>
+</div>
+</div></section>
+</main>
+<footer>
+<span class="paw"><svg class="i" viewBox="0 0 24 24"><circle cx="6.5" cy="8.5" r="2.2" fill="currentColor" stroke="none"/><circle cx="12" cy="6.3" r="2.2" fill="currentColor" stroke="none"/><circle cx="17.5" cy="8.5" r="2.2" fill="currentColor" stroke="none"/><path d="M12 11c-3.4 0-6 2.6-6 5.1 0 1.9 1.4 3 3.1 3 1.1 0 1.9-.5 2.9-.5s1.8.5 2.9.5c1.7 0 3.1-1.1 3.1-3C18 13.6 15.4 11 12 11z" fill="currentColor" stroke="none"/></svg></span>
+<span><b style="color:var(--acc)">NEKO FORGE</b> · кузница desktop-приложений · работает полностью в твоём браузере, файлы никуда не отправляются</span>
+<span class="sp"></span>
+<span class="mono" id="footClock">--:--</span>
+</footer>
+<div id="dropOverlay"><div class="dz">
+<span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="6.5" cy="8.5" r="2.2" fill="currentColor" stroke="none"/><circle cx="12" cy="6.3" r="2.2" fill="currentColor" stroke="none"/><circle cx="17.5" cy="8.5" r="2.2" fill="currentColor" stroke="none"/><path d="M12 11c-3.4 0-6 2.6-6 5.1 0 1.9 1.4 3 3.1 3 1.1 0 1.9-.5 2.9-.5s1.8.5 2.9.5c1.7 0 3.1-1.1 3.1-3C18 13.6 15.4 11 12 11z" fill="currentColor" stroke="none"/></svg></span>
+<b>Отпусти — загрузим проект</b>
+<small>HTML · CSS · JS · изображения · шрифты · целые папки<br>index.html станет окном приложения</small>
+</div></div>
+<div id="toasts"></div>
+<script>
+'use strict';
+/* ═════════ NEKO FORGE · ядро ═════════ */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtB=b=>!b?'0 Б':b<1024?b+' Б':b<1048576?(b/1024).toFixed(1)+' КБ':(b/1048576).toFixed(2)+' МБ';
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const debounce=(fn,ms)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms)}};
+const slugify=s=>(String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'neko-app').slice(0,32);
+const TE=new TextEncoder(),TD=new TextDecoder();
+const IC={
+up:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 8l5-5 5 5M12 3v12"/>',
+dl:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/>',
+file:'<path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 2v7h7"/>',
+folder:'<path d="M3 7h6l2 2h10v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+code:'<path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>',
+img:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>',
+css:'<path d="M4 3h16l-1.5 17L12 22l-6.5-2z"/><path d="M8 8h8M8 12h7"/>',
+js:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M10 8v6a2 2 0 0 1-4 0M14 14.5c.6 1 3.4 1.2 3.4-.6 0-1.8-3.4-1-3.4-2.9 0-1.8 2.8-1.7 3.4-.6"/>',
+json:'<path d="M8 3H6a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h2M16 3h2a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-2"/>',
+x:'<path d="M18 6L6 18M6 6l12 12"/>',
+check:'<path d="M20 6L9 17l-5-5"/>',
+star:'<path d="M12 2l3 7 7 .5-5.4 4.6 1.8 6.9-6.4-3.9-6.4 3.9 1.8-6.9L2 9.5 9 9z"/>',
+eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
+eyeoff:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><path d="M2 2l20 20"/>',
+trash:'<path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>',
+copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+zap:'<path d="M13 2L3 14h8l-1 8 11-13h-8l0-7z"/>',
+paw:'<circle cx="6.5" cy="8.5" r="2.2" fill="currentColor" stroke="none"/><circle cx="12" cy="6.3" r="2.2" fill="currentColor" stroke="none"/><circle cx="17.5" cy="8.5" r="2.2" fill="currentColor" stroke="none"/><path d="M12 11c-3.4 0-6 2.6-6 5.1 0 1.9 1.4 3 3.1 3 1.1 0 1.9-.5 2.9-.5s1.8.5 2.9.5c1.7 0 3.1-1.1 3.1-3C18 13.6 15.4 11 12 11z" fill="currentColor" stroke="none"/>'};
+const ic=n=>'<svg class="i" viewBox="0 0 24 24">'+(IC[n]||IC.info)+'</svg>';
+/* ── звук ── */
+let AC=null,sndOn=localStorage.getItem('forgeSnd')!=='0';
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});return AC}
+function tone(f0,f1,dur,type,vol,when){if(!sndOn)return;const c=ac();if(!c)return;type=type||'sine';vol=vol||.06;when=when||0;const t=c.currentTime+when,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(1,f1),t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(c.destination);o.start(t);o.stop(t+dur+.05)}
+const SND={tap:()=>tone(1300,1100,.035,'sine',.025),pop:()=>tone(880,1150,.06,'sine',.05),ok:()=>{tone(660,880,.1,'sine',.06);tone(880,1180,.14,'sine',.05,.09)},err:()=>tone(260,180,.2,'sine',.06),open:()=>tone(420,380,.05,'sine',.04)};
+document.addEventListener('pointerdown',()=>ac(),{once:true});
+document.addEventListener('pointerdown',e=>{if(e.target.closest('.btn,.ibtn,.trow,.target,.frow,.vtabs button,.build-tabs button,summary'))SND.tap()},true);
+/* ── тосты ── */
+function toast(text,kind,action){kind=kind||'ok';const t=document.createElement('div');t.className='toast '+kind;t.innerHTML='<span class="ic">'+ic(kind==='err'?'x':kind==='info'?'info':'check')+'</span><span>'+esc(text)+'</span>'+(action?'<button>'+esc(action.label)+'</button>':'');const box=$('#toasts');box.appendChild(t);while(box.children.length>3)box.firstChild.remove();const kill=()=>{t.classList.add('out');setTimeout(()=>t.remove(),260)};if(action)t.querySelector('button').onclick=()=>{action.fn();kill()};setTimeout(kill,action?7000:4200)}
+function copyText(t){const done=()=>{toast('Скопировано','ok');SND.pop()};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>fb());else fb();function fb(){const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){toast('Не удалось скопировать','err')}ta.remove()}}
+/* ═════════ состояние ═════════ */
+const DEF={name:'NEKO App',slug:'neko-app',ver:'1.0.0',author:'RAZOR',desc:'Desktop-приложение из моего HTML: окно, иконка, установщик и portable .exe.',w:1180,h:780,minW:900,minH:600,resize:true,frame:true,max:false,kiosk:false,aot:false,single:true,ext:true,dev:false,tray:false,auto:false,gpu:true,accent:'#ffb300',iconStyle:'mono',letter:'N',targets:{electron:true,neutralino:true,quick:true}};
+let cfg={...DEF,targets:{...DEF.targets}};
+try{const s=JSON.parse(localStorage.getItem('forgeCfg'));if(s)cfg={...cfg,...s,targets:{...DEF.targets,...(s.targets||{})}}}catch(e){}
+const saveCfg=debounce(()=>{try{localStorage.setItem('forgeCfg',JSON.stringify(cfg))}catch(e){}},350);
+const ACCENTS=['#ffb300','#ff7a1a','#ff4438','#ff4fa0','#a8e830','#3fd68c','#3fa4ff','#2fe0d0'];
+/* проект */
+const project={files:new Map(),entry:null,demo:true};
+function ftype(p){const e=(p.split('.').pop()||'').toLowerCase();return({html:'html',htm:'html',css:'css',js:'js',mjs:'js',json:'json',map:'json',webmanifest:'json',svg:'svg',png:'png',jpg:'png',jpeg:'png',webp:'png',gif:'png',ico:'png',md:'md',txt:'txt',xml:'txt',csv:'txt',woff:'bin',woff2:'bin',ttf:'bin',otf:'bin',mp3:'bin',webm:'bin',wav:'bin',ogg:'bin',mp4:'bin',wasm:'bin'})[e]||'bin'}
+const isText=t=>['html','css','js','json','svg','md','txt'].includes(t);
+function addFile(path,data,opts){opts=opts||{};path=path.replace(/\\/g,'/').replace(/^\/+/,'');const type=ftype(path);const bytes=typeof data==='string'?TE.encode(data):data;project.files.set(path,{path,type,bytes,text:isText(type)?(typeof data==='string'?data:TD.decode(data)):null,size:bytes.length,off:false});if(!project.entry&&type==='html')project.entry=path}
+function detectEntry(){const keys=[...project.files.keys()].filter(k=>project.files.get(k).type==='html'&&!project.files.get(k).off);
+if(!keys.length){project.entry=null;return}
+const root=keys.find(k=>/^index\.html?$/i.test(k));if(root){project.entry=root;return}
+const depth=k=>k.split('/').length;
+const idx=keys.filter(k=>/(^|\/)index\.html?$/i.test(k)).sort((a,b)=>depth(a)-depth(b)||a.length-b.length)[0];
+project.entry=idx||keys.sort((a,b)=>depth(a)-depth(b)||a.localeCompare(b))[0]}
+/* демо-проект: нейтральная стартовая панель */
+const DEMO_CSS=`*{margin:0;padding:0;box-sizing:border-box}
+:root{--a:#ffb300}
+body{font:14px/1.5 "Segoe UI",system-ui,sans-serif;background:#0a0c0f;color:#e9eef4;min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid #232f3b;background:#101318}
+.top img{width:26px;height:26px}
+.top b{font-size:17px;color:var(--a)}
+.top .sub{color:#7f8c99;font-size:12px}
+.top .sp{flex:1}
+.chip{font-size:11px;color:#3fd68c;border:1px solid #2a333e;border-radius:20px;padding:3px 10px}
+.chip.off{color:#ff4438}
+.clock{font-family:Consolas,monospace;color:#9aa8b6;font-size:13px}
+.grid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:18px 20px;align-content:start}
+.card{background:linear-gradient(165deg,#141a22,#0f141b);border:1px solid #2a333e;border-radius:14px;padding:16px}
+.card h2{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--a);margin-bottom:12px}
+.row{display:flex;gap:8px}
+input{flex:1;background:#080b10;border:1px solid #3a4551;border-radius:9px;padding:9px 12px;color:#e9eef4;font-size:13px;outline:none;min-width:0}
+input:focus{border-color:var(--a)}
+button{background:#1b242e;border:1px solid #3a4551;color:#e9eef4;border-radius:9px;padding:8px 14px;cursor:pointer;font-size:13px}
+button:hover{border-color:var(--a);color:var(--a)}
+button.prime{background:var(--a);color:#171104;border-color:transparent;font-weight:700}
+button.prime:hover{filter:brightness(1.1);color:#171104}
+ul{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:6px;max-height:150px;overflow-y:auto}
+li{display:flex;align-items:center;gap:8px;background:#0d1117;border:1px solid #232f3b;border-radius:9px;padding:7px 10px;font-size:12.5px}
+li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+li button{padding:2px 8px;font-size:11px}
+li.empty{color:#7f8c99;justify-content:center;border-style:dashed}
+.num{font-size:52px;font-weight:800;color:var(--a);text-align:center;margin:6px 0 12px;font-variant-numeric:tabular-nums}
+.num.bump{animation:bump .25s}
+@keyframes bump{40%{transform:scale(1.18)}}
+.counter small,.accent small{display:block;color:#7f8c99;font-size:11px;margin-top:10px;text-align:center}
+.sw{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:8px 0}
+.sw button{width:30px;height:30px;border-radius:50%;border:2px solid transparent;padding:0}
+.sw button.on{border-color:#fff;transform:scale(1.15)}
+canvas{width:100%;height:120px;display:block;background:#080b10;border:1px solid #232f3b;border-radius:10px}
+.meta{display:flex;justify-content:space-between;color:#7f8c99;font-size:11px;margin-top:8px;font-family:Consolas,monospace}
+footer{padding:12px 20px;border-top:1px solid #232f3b;color:#7f8c99;font-size:12px;text-align:center}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}`;
+const DEMO_JS=`const $=s=>document.querySelector(s);
+const ACC=['#ffb300','#ff7a1a','#ff4fa0','#a8e830','#3fd68c','#3fa4ff','#2fe0d0'];
+let acc=localStorage.getItem('ndAcc')||ACC[0];
+function setAcc(a){acc=a;document.documentElement.style.setProperty('--a',a);localStorage.setItem('ndAcc',a);document.querySelectorAll('.sw button').forEach(b=>b.classList.toggle('on',b.dataset.a===a))}
+ACC.forEach(a=>{const b=document.createElement('button');b.dataset.a=a;b.style.background=a;b.title=a;b.onclick=()=>setAcc(a);$('#sw').appendChild(b)});
+setAcc(acc);
+function tick(){$('#clock').textContent=new Date().toTimeString().slice(0,8)}
+setInterval(tick,1000);tick();
+function net(){$('#net').textContent=navigator.onLine?'● онлайн':'● офлайн';$('#net').classList.toggle('off',!navigator.onLine)}
+addEventListener('online',net);addEventListener('offline',net);net();
+let notes=JSON.parse(localStorage.getItem('ndNotes')||'["Перетащи свой HTML в NEKO FORGE","Настрой окно и иконку справа","Скачай ZIP и запусти build-win.bat"]');
+function saveNotes(){localStorage.setItem('ndNotes',JSON.stringify(notes))}
+function renderNotes(){const ul=$('#nList');ul.innerHTML='';notes.forEach((t,i)=>{const li=document.createElement('li');const s=document.createElement('span');s.textContent=t;const x=document.createElement('button');x.textContent='✕';x.title='Удалить';x.onclick=()=>{notes.splice(i,1);saveNotes();renderNotes()};li.append(s,x);ul.appendChild(li)});if(!notes.length){const li=document.createElement('li');li.className='empty';li.textContent='Пока пусто — добавь первую заметку';ul.appendChild(li)}}
+function addNote(){const v=$('#nInp').value.trim();if(!v)return;notes.unshift(v);$('#nInp').value='';saveNotes();renderNotes()}
+$('#nAdd').onclick=addNote;$('#nInp').onkeydown=e=>{if(e.key==='Enter')addNote()};renderNotes();
+let count=+localStorage.getItem('ndCount')||0;
+function paintCount(){$('#cNum').textContent=count;localStorage.setItem('ndCount',count)}
+$('#cPlus').onclick=()=>{count++;paintCount();const n=$('#cNum');n.classList.remove('bump');void n.offsetWidth;n.classList.add('bump')};
+$('#cReset').onclick=()=>{count=0;paintCount()};paintCount();
+const cv=$('#cv'),ctx=cv.getContext('2d');let t=0,frames=0,last=performance.now();
+function wh(){$('#wh').textContent=innerWidth+'×'+innerHeight}
+addEventListener('resize',wh);wh();
+function loop(now){t+=.03;frames++;if(now-last>=1000){$('#fps').textContent=frames+' fps';frames=0;last=now}
+const w=cv.width,h=cv.height;ctx.clearRect(0,0,w,h);
+ctx.strokeStyle='rgba(255,255,255,.06)';ctx.lineWidth=1;for(let y=0;y<=h;y+=24){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+ctx.strokeStyle=acc;ctx.lineWidth=2.5;ctx.shadowColor=acc;ctx.shadowBlur=12;ctx.beginPath();
+for(let x=0;x<=w;x+=4){const y=h/2+Math.sin(x*.02+t)*h*.22+Math.sin(x*.005-t*.6)*h*.12;x?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+ctx.stroke();ctx.shadowBlur=0;requestAnimationFrame(loop)}
+requestAnimationFrame(loop);`;
+const DEMO_HTML=`<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NEKO Demo · стартовая панель</title><link rel="stylesheet" href="assets/theme.css"></head><body><header class="top"><img src="assets/logo.svg" alt=""><b>NEKO Demo</b><span class="sub">стартовая панель · демо-проект</span><span class="sp"></span><span class="chip" id="net">● онлайн</span><span class="clock" id="clock">--:--:--</span></header><main class="grid"><section class="card notes"><h2>Заметки</h2><div class="row"><input id="nInp" placeholder="Новая заметка…" maxlength="80"><button id="nAdd">＋</button></div><ul id="nList"></ul></section><section class="card counter"><h2>Счётчик</h2><div class="num" id="cNum">0</div><div class="row"><button id="cPlus" class="prime">+1</button><button id="cReset">Сброс</button></div><small>клики сохраняются локально</small></section><section class="card accent"><h2>Акцент</h2><div class="sw" id="sw"></div><small>цвет применяется мгновенно</small></section><section class="card pulse"><h2>Пульс</h2><canvas id="cv" width="520" height="120"></canvas><div class="meta"><span id="fps">60 fps</span><span id="wh"></span></div></section></main><footer>Демо NEKO FORGE · закинь свой HTML — и он станет приложением</footer><script src="assets/app.js"><\/script></body></html>`;
+const DEMO_SVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="6.5" cy="8.5" r="2.2" fill="#ffb300"/><circle cx="12" cy="6.3" r="2.2" fill="#ffb300"/><circle cx="17.5" cy="8.5" r="2.2" fill="#ffb300"/><path d="M12 11c-3.4 0-6 2.6-6 5.1 0 1.9 1.4 3 3.1 3 1.1 0 1.9-.5 2.9-.5s1.8.5 2.9.5c1.7 0 3.1-1.1 3.1-3C18 13.6 15.4 11 12 11z" fill="#ffb300"/></svg>';
+function loadDemo(){project.files.clear();project.entry=null;project.demo=true;addFile('index.html',DEMO_HTML);addFile('assets/theme.css',DEMO_CSS);addFile('assets/app.js',DEMO_JS);addFile('assets/logo.svg',DEMO_SVG);project.entry='index.html';rebuildAll(true);toast('Демо-проект загружен — кидай свой HTML, когда готов','info')}
+/* ═════════ иконка ═════════ */
+let iconCache={key:null,ico:null,png:null,url:null,custom:null};
+function drawIcon(ctx,s){const a=cfg.accent,a2=shiftHue(a);ctx.clearRect(0,0,s,s);const r=s*.22;const g=ctx.createLinearGradient(0,0,s,s);g.addColorStop(0,a);g.addColorStop(1,a2);ctx.save();roundRect(ctx,0,0,s,s,r);ctx.fillStyle=g;ctx.fill();ctx.restore();ctx.save();roundRect(ctx,s*.03,s*.03,s*.94,s*.94,r*.9);ctx.strokeStyle='rgba(255,255,255,.28)';ctx.lineWidth=Math.max(1,s*.02);ctx.stroke();ctx.restore();const ink='#0b0d10';ctx.fillStyle=ink;ctx.strokeStyle=ink;
+if(cfg.iconStyle==='mono'){ctx.font='700 '+Math.round(s*.56)+'px "Russo One","Arial Black",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText((cfg.letter||'N').toUpperCase().slice(0,2),s/2,s*.56)}
+else if(cfg.iconStyle==='paw'){const cx=s/2,cy=s*.58;ctx.beginPath();ctx.ellipse(cx,cy+s*.06,s*.2,s*.16,0,0,7);ctx.fill();[[-.24,-.16],[-.08,-.26],[.08,-.26],[.24,-.16]].forEach(p=>{ctx.beginPath();ctx.arc(cx+p[0]*s,cy+p[1]*s,s*.085,0,7);ctx.fill()})}
+else if(cfg.iconStyle==='ears'){ctx.beginPath();ctx.moveTo(s*.2,s*.42);ctx.lineTo(s*.26,s*.14);ctx.lineTo(s*.44,s*.32);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(s*.8,s*.42);ctx.lineTo(s*.74,s*.14);ctx.lineTo(s*.56,s*.32);ctx.closePath();ctx.fill();ctx.beginPath();ctx.arc(s/2,s*.58,s*.27,0,7);ctx.fill();ctx.fillStyle=a;ctx.beginPath();ctx.arc(s*.41,s*.55,s*.045,0,7);ctx.arc(s*.59,s*.55,s*.045,0,7);ctx.fill();ctx.strokeStyle=a;ctx.lineWidth=s*.035;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(s*.44,s*.66);ctx.quadraticCurveTo(s*.5,s*.71,s*.56,s*.66);ctx.stroke()}
+else{ctx.beginPath();ctx.moveTo(s*.56,s*.12);ctx.lineTo(s*.3,s*.55);ctx.lineTo(s*.47,s*.55);ctx.lineTo(s*.42,s*.88);ctx.lineTo(s*.72,s*.44);ctx.lineTo(s*.53,s*.44);ctx.closePath();ctx.fill()}}
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function shiftHue(hex){const n=parseInt(hex.slice(1),16);let r=(n>>16)&255,g=(n>>8)&255,b=n&255;r=Math.min(255,r+40);g=Math.max(0,g-30);b=Math.max(0,b-40);return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1)}
+function iconCanvas(s){const c=document.createElement('canvas');c.width=c.height=s;const ctx=c.getContext('2d');if(iconCache.custom){const img=iconCache.custom;ctx.save();roundRect(ctx,0,0,s,s,s*.2);ctx.clip();ctx.drawImage(img,0,0,s,s);ctx.restore()}else drawIcon(ctx,s);return c}
+const toBlobP=c=>new Promise(r=>c.toBlob(r,'image/png'));
+async function ensureIcon(){const key=[cfg.accent,cfg.iconStyle,cfg.letter,iconCache.custom?'c':'g'].join('|');if(iconCache.key===key)return iconCache;
+const sizes=[16,24,32,48,64,128,256];const pngs=[];for(const s of sizes){const b=await toBlobP(iconCanvas(s));pngs.push({s,buf:new Uint8Array(await b.arrayBuffer())})}
+const count=sizes.length;let off=6+count*16;const parts=[];const head=new Uint8Array(6);const hv=new DataView(head.buffer);hv.setUint16(0,0,true);hv.setUint16(2,1,true);hv.setUint16(4,count,true);parts.push(head);
+for(const p of pngs){const e=new Uint8Array(16);const v=new DataView(e.buffer);e[0]=p.s===256?0:p.s;e[1]=p.s===256?0:p.s;e[2]=0;e[3]=0;v.setUint16(4,1,true);v.setUint16(6,32,true);v.setUint32(8,p.buf.length,true);v.setUint32(12,off,true);parts.push(e);off+=p.buf.length}
+for(const p of pngs)parts.push(p.buf);
+const ico=concat(parts);const png512=new Uint8Array(await (await toBlobP(iconCanvas(512))).arrayBuffer());
+iconCache={...iconCache,key,ico,png:png512,url:iconCanvas(64).toDataURL('image/png')};
+paintIconUI();return iconCache}
+function concat(arr){let n=0;for(const a of arr)n+=a.length;const out=new Uint8Array(n);let o=0;for(const a of arr){out.set(a,o);o+=a.length}return out}
+function paintIconUI(){const big=$('#iconBig');const ctx=big.getContext('2d');ctx.clearRect(0,0,152,152);if(iconCache.custom){ctx.save();roundRect(ctx,0,0,152,152,34);ctx.clip();ctx.drawImage(iconCache.custom,0,0,152,152);ctx.restore()}else drawIcon(ctx,152);
+$('#winIcon').src=iconCache.url||iconCanvas(32).toDataURL();
+const host=$('#iconSizes');host.innerHTML='';[16,24,32,48].forEach(s=>{const im=new Image();im.src=iconCanvas(s).toDataURL();im.width=s;im.height=s;im.title=s+'×'+s;host.appendChild(im)})}
+/* ═════════ ZIP (store, без зависимостей) ═════════ */
+const CRC_T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC_T[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function dosDT(d){return{time:(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1),date:((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate()}}
+function zipBytes(entries){const now=new Date(),dt=dosDT(now);const locals=[],centrals=[];let offset=0;
+for(const e of entries){const name=TE.encode(e.path);const data=typeof e.data==='string'?TE.encode(e.data):e.data;const crc=crc32(data);
+const lh=new Uint8Array(30+name.length);const v=new DataView(lh.buffer);
+v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0x0800,true);v.setUint16(8,0,true);v.setUint16(10,dt.time,true);v.setUint16(12,dt.date,true);v.setUint32(14,crc,true);v.setUint32(18,data.length,true);v.setUint32(22,data.length,true);v.setUint16(26,name.length,true);v.setUint16(28,0,true);lh.set(name,30);
+locals.push(lh,data);
+const ch=new Uint8Array(46+name.length);const c=new DataView(ch.buffer);
+c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,0,true);c.setUint16(12,dt.time,true);c.setUint16(14,dt.date,true);c.setUint32(16,crc,true);c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);c.setUint16(28,name.length,true);c.setUint16(30,0,true);c.setUint16(32,0,true);c.setUint16(34,0,true);c.setUint16(36,0,true);c.setUint32(38,0,true);c.setUint32(42,offset,true);ch.set(name,46);
+centrals.push(ch);offset+=lh.length+data.length}
+const cd=concat(centrals);const eocd=new Uint8Array(22);const ev=new DataView(eocd.buffer);
+ev.setUint32(0,0x06054b50,true);ev.setUint16(4,0,true);ev.setUint16(6,0,true);ev.setUint16(8,entries.length,true);ev.setUint16(10,entries.length,true);ev.setUint32(12,cd.length,true);ev.setUint32(16,offset,true);ev.setUint16(20,0,true);
+return concat([...locals,cd,eocd])}
+/* ═════════ генераторы проекта ═════════ */
+function entryPath(){return project.entry||'index.html'}
+function genMain(){const c=cfg;const L=[];
+L.push("'use strict';");
+L.push("const { app, BrowserWindow, shell, Menu, Tray, nativeImage } = require('electron');");
+L.push("const path = require('path');");
+L.push("");
+L.push("const ENTRY = path.join(__dirname, 'app', "+JSON.stringify(entryPath().replace(/\//g,'\\'))+");");
+L.push("const ICON = path.join(__dirname, 'assets', 'icon.png');");
+if(!c.gpu)L.push("app.disableHardwareAcceleration();");
+if(c.single){L.push("const gotLock = app.requestSingleInstanceLock();");L.push("if (!gotLock) { app.quit(); } else {");L.push("  app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.show(); win.focus(); } });");L.push("}")}
+L.push("");
+L.push("let win = null;");
+L.push("let tray = null;");
+L.push("");
+L.push("function createWindow() {");
+L.push("  win = new BrowserWindow({");
+L.push("    width: "+c.w+", height: "+c.h+", minWidth: "+c.minW+", minHeight: "+c.minH+",");
+L.push("    resizable: "+c.resize+", frame: "+c.frame+", alwaysOnTop: "+c.aot+",");
+L.push("    fullscreen: "+c.kiosk+", kiosk: "+c.kiosk+", show: false,");
+L.push("    backgroundColor: '#0a0c0f', icon: ICON,");
+L.push("    title: "+JSON.stringify(c.name)+",");
+L.push("    autoHideMenuBar: true,");
+L.push("    webPreferences: {");
+L.push("      preload: path.join(__dirname, 'preload.js'),");
+L.push("      contextIsolation: true, nodeIntegration: false, sandbox: true,");
+L.push("      spellcheck: false, backgroundThrottling: false");
+L.push("    }");
+L.push("  });");
+L.push("  Menu.setApplicationMenu(null);");
+L.push("  win.loadFile(ENTRY);");
+L.push("  win.once('ready-to-show', () => { "+(c.max?"win.maximize(); ":"")+"win.show();"+(c.dev?" win.webContents.openDevTools({ mode: 'detach' });":"")+" });");
+if(c.ext){L.push("  win.webContents.setWindowOpenHandler(({ url }) => {");L.push("    if (/^https?:/i.test(url)) shell.openExternal(url);");L.push("    return { action: 'deny' };");L.push("  });");L.push("  win.webContents.on('will-navigate', (e, url) => {");L.push("    if (!url.startsWith('file://')) { e.preventDefault(); if (/^https?:/i.test(url)) shell.openExternal(url); }");L.push("  });")}
+if(c.tray){L.push("  win.on('close', (e) => { if (!app.isQuitting) { e.preventDefault(); win.hide(); } });")}
+L.push("  win.on('closed', () => { win = null; });");
+L.push("}");
+L.push("");
+if(c.tray){L.push("function createTray() {");L.push("  try {");L.push("    tray = new Tray(nativeImage.createFromPath(ICON).resize({ width: 16, height: 16 }));");L.push("    tray.setToolTip("+JSON.stringify(c.name)+");");L.push("    tray.on('click', () => { if (win) { win.isVisible() ? win.hide() : win.show(); } });");L.push("    tray.setContextMenu(Menu.buildFromTemplate([");L.push("      { label: 'Показать', click: () => win && win.show() },");L.push("      { label: 'Выход', click: () => { app.isQuitting = true; app.quit(); } }");L.push("    ]));");L.push("  } catch (e) { /* трей опционален */ }");L.push("}")}
+L.push("");
+L.push("app.whenReady().then(() => {");
+L.push("  createWindow();");
+if(c.tray)L.push("  createTray();");
+if(c.auto)L.push("  if (app.isPackaged) app.setLoginItemSettings({ openAtLogin: true });");
+L.push("  app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });");
+L.push("});");
+L.push("app.on('window-all-closed', () => { if (process.platform !== 'darwin'"+(c.tray?" && app.isQuitting":"")+") app.quit(); });");
+return L.join('\n')}
+function genPreload(){return ["'use strict';","const { contextBridge } = require('electron');","contextBridge.exposeInMainWorld('nekoDesktop', {","  platform: process.platform,","  isDesktop: true,","  version: "+JSON.stringify(cfg.ver)," });"].join('\n')}
+function genPackage(){const c=cfg;const slug=slugify(c.slug);const pkg={name:slug,productName:c.name,version:/^\d+\.\d+\.\d+$/.test(c.ver)?c.ver:'1.0.0',description:c.desc,author:c.author||'NEKO',license:'MIT',main:'main.js',scripts:{start:'electron .',dev:'electron . --dev',pack:'electron-builder --dir',dist:'electron-builder --win','dist:mac':'electron-builder --mac','dist:linux':'electron-builder --linux'},devDependencies:{electron:'^33.2.0','electron-builder':'^25.1.8'},build:{appId:'com.'+slug.replace(/-/g,'')+'.app',productName:c.name,copyright:'© '+new Date().getFullYear()+' '+(c.author||'NEKO'),directories:{output:'dist',buildResources:'assets'},files:['main.js','preload.js','app/**/*','assets/**/*','package.json'],asar:true,compression:'normal',win:{icon:'assets/icon.ico',target:[{target:'portable',arch:['x64']},{target:'nsis',arch:['x64']}]},portable:{artifactName:slug+'-Portable-${version}.exe'},nsis:{oneClick:false,perMachine:false,allowToChangeInstallationDirectory:true,createDesktopShortcut:true,createStartMenuShortcut:true,shortcutName:c.name,artifactName:slug+'-Setup-${version}.exe'},mac:{icon:'assets/icon.png',target:['dmg'],category:'public.app-category.utilities'},linux:{icon:'assets/icon.png',target:['AppImage','deb'],category:'Utility'}}};return JSON.stringify(pkg,null,2)}
+function genBuildBat(){return ['@echo off','chcp 65001 >nul','title '+cfg.name+' — сборка .exe','cd /d "%~dp0"','echo.','echo  ═══ NEKO FORGE · сборка '+cfg.name+' ═══','echo.','where node >nul 2>nul','if errorlevel 1 (','  echo  [!] Node.js не найден. Установи LTS с https://nodejs.org и запусти снова.','  pause','  exit /b 1',')','echo  [1/2] Установка зависимостей (electron, electron-builder)...','call npm install','if errorlevel 1 ( echo  [!] npm install завершился с ошибкой. Проверь интернет. & pause & exit /b 1 )','echo  [2/2] Сборка Windows .exe (portable + установщик)...','call npm run dist','if errorlevel 1 ( echo  [!] Сборка не удалась. Смотри лог выше. & pause & exit /b 1 )','echo.','echo  Готово! Ищи exe в папке dist\\','explorer dist','pause'].join('\r\n')}
+function genRunBat(){return ['@echo off','chcp 65001 >nul','cd /d "%~dp0"','where node >nul 2>nul || (echo Нужен Node.js: https://nodejs.org & pause & exit /b 1)','if not exist node_modules (call npm install)','call npm start'].join('\r\n')}
+function genQuickVbs(){const c=cfg;return ['\' NEKO FORGE · быстрый запуск без установки','\' Открывает приложение в окне Edge/Chrome без адресной строки','Set fso = CreateObject("Scripting.FileSystemObject")','Set sh = CreateObject("WScript.Shell")','p = fso.GetParentFolderName(WScript.ScriptFullName)','url = "file:///" & Replace(p, "\\", "/") & "/app/'+entryPath()+'"','url = Replace(url, " ", "%20")','profile = """" & p & "\\profile"','args = " --app=" & url & " --user-data-dir=" & profile & " --window-size='+c.w+','+c.h+' --no-first-run --no-default-browser-check"','edges = Array( _','  sh.ExpandEnvironmentStrings("%ProgramFiles(x86)%") & "\\Microsoft\\Edge\\Application\\msedge.exe", _','  sh.ExpandEnvironmentStrings("%ProgramFiles%") & "\\Microsoft\\Edge\\Application\\msedge.exe", _','  sh.ExpandEnvironmentStrings("%LocalAppData%") & "\\Microsoft\\Edge\\Application\\msedge.exe")','browsers = Array( _','  sh.ExpandEnvironmentStrings("%ProgramFiles%") & "\\Google\\Chrome\\Application\\chrome.exe", _','  sh.ExpandEnvironmentStrings("%ProgramFiles(x86)%") & "\\Google\\Chrome\\Application\\chrome.exe", _','  sh.ExpandEnvironmentStrings("%LocalAppData%") & "\\Google\\Chrome\\Application\\chrome.exe")','found = ""','For Each b In edges','  If fso.FileExists(b) Then found = b : Exit For','Next','If found = "" Then','  For Each b In browsers','    If fso.FileExists(b) Then found = b : Exit For','  Next','End If','If found <> "" Then','  sh.Run """" & found & """" & args, 1, False','Else','  MsgBox "Edge или Chrome не найден. Открой app\\'+entryPath().replace(/\//g,'\\')+' вручную.", 48, "NEKO"','End If'].join('\r\n')}
+function genQuickBat(){const c=cfg;return ['@echo off','chcp 65001 >nul','cd /d "%~dp0"','set "URL=file:///%~dp0app/'+entryPath()+'"','set "EDGE=%ProgramFiles(x86)%\\Microsoft\\Edge\\Application\\msedge.exe"','if not exist "%EDGE%" set "EDGE=%ProgramFiles%\\Microsoft\\Edge\\Application\\msedge.exe"','if exist "%EDGE%" (','  start "" "%EDGE%" --app="%URL%" --user-data-dir="%~dp0profile" --window-size='+c.w+','+c.h+' --no-first-run','  exit /b',')','set "CHROME=%ProgramFiles%\\Google\\Chrome\\Application\\chrome.exe"','if exist "%CHROME%" (','  start "" "%CHROME%" --app="%URL%" --user-data-dir="%~dp0profile" --window-size='+c.w+','+c.h+' --no-first-run','  exit /b',')','start "" "%~dp0app\\'+entryPath().replace(/\//g,'\\')+'"'].join('\r\n')}
+function genQuickSh(){return ['#!/usr/bin/env bash','DIR="$(cd "$(dirname "$0")" && pwd)"','URL="file://$DIR/app/'+entryPath()+'"','for B in google-chrome chromium chromium-browser microsoft-edge; do','  if command -v "$B" >/dev/null 2>&1; then','    exec "$B" --app="$URL" --user-data-dir="$DIR/profile" --window-size='+cfg.w+','+cfg.h+' --no-first-run','  fi','done','xdg-open "$DIR/app/'+entryPath()+'"'].join('\n')}
+function genNeuConfig(){const c=cfg;const slug=slugify(c.slug);const conf={applicationId:'com.'+slug.replace(/-/g,'')+'.app',version:c.ver,defaultMode:'window',port:0,documentRoot:'/app/',url:'/'+entryPath(),enableServer:true,enableNativeAPI:true,nativeAllowList:['*'],tokenSecurity:'one-time',logging:{enabled:false,writeToLogFile:false},modes:{window:{title:c.name,width:c.w,height:c.h,minWidth:c.minW,minHeight:c.minH,alwaysOnTop:c.aot,frameless:!c.frame,resizable:c.resize,maximize:c.max,hidden:false,icon:'/app/assets/icon.png',enableInspector:c.dev}},cli:{binaryName:slug,resourcesPath:'/resources/',extensionsPath:'/extensions/',clientLibrary:'/neutralino.js',binaryVersion:'5.3.0',clientVersion:'5.3.0'}};return JSON.stringify(conf,null,2)}
+const QUICK_README='Быстрый режим: двойной клик по Start-App.vbs (Windows) или start-linux.sh (Linux).\r\nОткроется окно приложения без адресной строки. Node.js не нужен.\r\nЯрлык на Start-App.vbs можно вынести на рабочий стол.';
+const NEU_README='Лёгкая сборка (~3 МБ):\r\n1) npm install -g @neutralinojs/neu\r\n2) cd neutralino\r\n3) neu update\r\n4) neu run   (проверка)\r\n5) neu build (exe в dist/)\r\nНужен WebView2 (есть в Windows 10/11).';
+function genReadme(){const c=cfg;const slug=slugify(c.slug);const L=[];
+L.push('# '+c.name+' · desktop-сборка');L.push('');
+L.push('Сгенерировано **NEKO FORGE** — твой HTML превращён в проект приложения для ПК.');L.push('');
+L.push('## Что внутри');L.push('```');
+L.push(slug+'/');L.push('├─ app/                  ← твой сайт (точка входа: '+entryPath()+')');
+L.push('├─ main.js               ← окно Electron, поведение, трей');
+L.push('├─ preload.js            ← безопасный мост (window.nekoDesktop)');
+L.push('├─ package.json          ← зависимости + конфиг electron-builder');
+L.push('├─ assets/icon.ico       ← иконка Windows (16…256 px)');
+L.push('├─ assets/icon.png       ← иконка 512 px (mac/linux/трей)');
+L.push('├─ build-win.bat         ← ОДИН КЛИК → .exe в dist/');
+L.push('├─ run-dev.bat           ← запуск без сборки (для проверки)');
+if(c.targets.quick){L.push('├─ quick-launch/         ← режим без установки (Edge/Chrome --app)');L.push('│  ├─ Start-App.vbs      ← двойной клик, без консоли');L.push('│  ├─ Start-App.bat');L.push('│  └─ start-linux.sh')}
+if(c.targets.neutralino){L.push('├─ neutralino/           ← лёгкая сборка ~3 МБ (WebView2)');L.push('│  ├─ neutralino.config.json');L.push('│  └─ app/')}
+L.push('└─ README.md');L.push('```');L.push('');
+L.push('## Вариант A · настоящий .exe (Electron)');L.push('');
+L.push('1. Установи **Node.js LTS** один раз: https://nodejs.org (кнопка LTS, далее «Next»).');
+L.push('2. Распакуй архив в папку **без пробелов и кириллицы** в пути (например `C:\\neko`).');
+L.push('3. Двойной клик по **`build-win.bat`**. Скрипт сам выполнит `npm install` и `npm run dist`.');
+L.push('4. В папке **`dist/`** появятся:');
+L.push('   - **'+slug+'-Portable-'+c.ver+'.exe** — запускается сразу, без установки;');
+L.push('   - **'+slug+'-Setup-'+c.ver+'.exe** — установщик с ярлыками.');
+L.push('');L.push('Ручной путь (то же самое):');L.push('```bat');L.push('npm install');L.push('npm run dist      # Windows exe');L.push('npm start         # просто открыть окно для проверки');L.push('```');
+L.push('macOS: `npx electron-builder --mac` · Linux: `npx electron-builder --linux`.');L.push('');
+if(c.targets.quick){L.push('## Вариант B · без установки (быстрый режим)');L.push('');L.push('Открой `quick-launch/Start-App.vbs` двойным кликом — приложение откроется в окне Edge/Chrome **без адресной строки и вкладок**, со своим профилем. Node.js не нужен. Это не отдельный exe, а оконный режим браузера — честно и мгновенно. Ярлык на vbs можно положить на рабочий стол.');L.push('')}
+if(c.targets.neutralino){L.push('## Вариант C · лёгкий exe (Neutralino, ~3 МБ)');L.push('');L.push('```bat');L.push('npm install -g @neutralinojs/neu');L.push('cd neutralino');L.push('neu update        # скачает бинарники Neutralino');L.push('neu run           # проверка окна');L.push('neu build         # exe в neutralino/dist/');L.push('```');L.push('Использует системный **WebView2** (есть в Windows 10/11). Итоговый exe в разы меньше Electron.');L.push('')}
+L.push('## Настройки этой сборки');L.push('');
+L.push('| Параметр | Значение |');L.push('|---|---|');
+L.push('| Окно | '+c.w+'×'+c.h+', мин '+c.minW+'×'+c.minH+' |');
+L.push('| Рамка / resize | '+(c.frame?'системная':'без рамки')+' / '+(c.resize?'да':'нет')+' |');
+L.push('| Киоск / поверх окон | '+(c.kiosk?'да':'нет')+' / '+(c.aot?'да':'нет')+' |');
+L.push('| Один экземпляр | '+(c.single?'да':'нет')+' |');
+L.push('| Трей / автозапуск | '+(c.tray?'да':'нет')+' / '+(c.auto?'да':'нет')+' |');
+L.push('| DevTools | '+(c.dev?'включены':'выключены')+' |');L.push('');
+L.push('## Важно');L.push('');
+L.push('- **Интернет:** если сайт использует внешние API/CDN — приложению нужен интернет, как и браузеру.');
+L.push('- **SmartScreen:** неподписанный exe Windows предупредит: «Подробнее → Выполнить в любом случае». Для распространения без предупреждений нужна code-signing подпись (опционально, платно).');
+L.push('- **Данные:** серверные данные не затрагиваются. Локальный кэш приложения отдельный от браузерного.');
+L.push('- **Безопасность:** nodeIntegration выключен, contextIsolation включён, внешние ссылки уходят в системный браузер.');L.push('');
+L.push('Сделано в NEKO FORGE 🐾');
+return L.join('\n')}
+function genGitignore(){return 'node_modules/\ndist/\nprofile/\nneutralino/bin/\nneutralino/dist/\nneutralino/storage/\nneutralino/resources.neu\n*.log\n'}
+/* ═════════ сборка записей архива ═════════ */
+async function collectEntries(){await ensureIcon();const c=cfg;const E=[];const root=slugify(c.slug);
+for(const f of project.files.values()){if(f.off)continue;E.push({path:root+'/app/'+f.path,data:f.bytes})}
+E.push({path:root+'/assets/icon.ico',data:iconCache.ico});
+E.push({path:root+'/assets/icon.png',data:iconCache.png});
+if(c.targets.electron){E.push({path:root+'/main.js',data:genMain()});E.push({path:root+'/preload.js',data:genPreload()});E.push({path:root+'/package.json',data:genPackage()});E.push({path:root+'/build-win.bat',data:genBuildBat()});E.push({path:root+'/run-dev.bat',data:genRunBat()});E.push({path:root+'/.gitignore',data:genGitignore()})}
+if(c.targets.quick){E.push({path:root+'/quick-launch/Start-App.vbs',data:genQuickVbs()});E.push({path:root+'/quick-launch/Start-App.bat',data:genQuickBat()});E.push({path:root+'/quick-launch/start-linux.sh',data:genQuickSh()});E.push({path:root+'/quick-launch/README.txt',data:QUICK_README})}
+if(c.targets.neutralino){E.push({path:root+'/neutralino/neutralino.config.json',data:genNeuConfig()});for(const f of project.files.values()){if(f.off)continue;E.push({path:root+'/neutralino/app/'+f.path,data:f.bytes})}E.push({path:root+'/neutralino/app/assets/icon.png',data:iconCache.png});E.push({path:root+'/neutralino/README.txt',data:NEU_README})}
+E.push({path:root+'/README.md',data:genReadme()});
+return E}
+/* ═════════ экспорт ═════════ */
+let exporting=false;
+async function downloadZip(){if(exporting)return;if(!project.files.size){toast('Сначала загрузи HTML','err');return}
+exporting=true;const btn=$('#dlZip');const old=btn.innerHTML;btn.innerHTML='<span class="spin"></span><span>Собираем…</span>';btn.disabled=true;
+try{const E=await collectEntries();const bytes=zipBytes(E);const blob=new Blob([bytes],{type:'application/zip'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=slugify(cfg.slug)+'-desktop.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+SND.ok();toast('ZIP готов: '+E.length+' файлов, '+fmtB(bytes.length)+' · распакуй и запусти build-win.bat','ok')}
+catch(e){console.error(e);SND.err();toast('Ошибка сборки: '+(e.message||e),'err')}
+finally{exporting=false;btn.innerHTML=old;btn.disabled=false}}
+async function exportFolder(){if(!project.files.size){toast('Сначала загрузи HTML','err');return}
+if(!window.showDirectoryPicker){toast('Браузер не умеет писать в папку — скачиваю ZIP вместо этого','info');return downloadZip()}
+if(exporting)return;exporting=true;
+try{const dir=await window.showDirectoryPicker({mode:'readwrite'});const root=await dir.getDirectoryHandle(slugify(cfg.slug),{create:true});const E=await collectEntries();
+for(const e of E){const parts=e.path.split('/').slice(1);let h=root;for(let i=0;i<parts.length-1;i++)h=await h.getDirectoryHandle(parts[i],{create:true});const fh=await h.getFileHandle(parts[parts.length-1],{create:true});const w=await fh.createWritable();await w.write(typeof e.data==='string'?TE.encode(e.data):e.data);await w.close()}
+SND.ok();toast('Папка «'+slugify(cfg.slug)+'» записана: '+E.length+' файлов. Запусти build-win.bat','ok')}
+catch(e){if(e&&e.name==='AbortError')return;toast('Не удалось записать папку: '+(e.message||e),'err')}
+finally{exporting=false}}
+/* ═════════ превью ═════════ */
+let blobUrls=[];
+function clearBlobs(){blobUrls.forEach(u=>URL.revokeObjectURL(u));blobUrls=[]}
+const MIME={html:'text/html',htm:'text/html',css:'text/css',js:'text/javascript',mjs:'text/javascript',json:'application/json',map:'application/json',webmanifest:'application/manifest+json',svg:'image/svg+xml',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',ico:'image/x-icon',woff:'font/woff',woff2:'font/woff2',ttf:'font/ttf',otf:'font/otf',mp3:'audio/mpeg',wav:'audio/wav',ogg:'audio/ogg',mp4:'video/mp4',webm:'video/webm',txt:'text/plain',md:'text/plain',xml:'application/xml',csv:'text/csv',wasm:'application/wasm'};
+function mimeOf(f){const e=(f.path.split('.').pop()||'').toLowerCase();return MIME[e]||'application/octet-stream'}
+function dirOf(p){return p.includes('/')?p.slice(0,p.lastIndexOf('/')+1):''}
+function resolvePath(base,rel){rel=String(rel).replace(/\\/g,'/');const parts=(rel.startsWith('/')?rel.slice(1):base+rel).split('/');const out=[];for(const s of parts){if(!s||s==='.')continue;if(s==='..')out.pop();else out.push(s)}return out.join('/')}
+function splitRef(v){const hi=v.indexOf('#');const qi=v.indexOf('?');let clean=v,hash='';if(hi>=0){clean=v.slice(0,hi);hash=v.slice(hi)}else if(qi>=0){clean=v.slice(0,qi)}return{clean,hash}}
+const PLACEHOLDER='<!DOCTYPE html><html><body style="background:#0a0c0f;color:#7f8c99;font:14px sans-serif;display:grid;place-items:center;height:100vh;margin:0"><div style="text-align:center"><div style="font-size:42px;margin-bottom:10px">🐾</div>Перетащи HTML-файл или папку в любое место страницы</div></body></html>';
+function previewDoc(){const entry=project.files.get(entryPath());if(!entry||entry.text==null||entry.off)return PLACEHOLDER;
+const cache=new Map(),busy=new Set();
+function assetUrl(p){const f=project.files.get(p);if(!f||f.off)return null;if(cache.has(p))return cache.get(p);if(busy.has(p))return null;busy.add(p);
+let bytes=f.bytes;const mime=mimeOf(f);
+if(f.type==='css'&&f.text!=null)bytes=TE.encode(rewriteCss(f.text,dirOf(p)));
+else if(f.type==='html'&&f.text!=null)bytes=TE.encode(buildHtml(p));
+const u=URL.createObjectURL(new Blob([bytes],{type:mime}));blobUrls.push(u);cache.set(p,u);busy.delete(p);return u}
+function refUrl(v,base){if(!v)return null;const t=v.trim();if(!t||/^(https?:|data:|blob:|about:|javascript:|mailto:|tel:|#|\/\/)/i.test(t))return null;
+const{clean,hash}=splitRef(t);if(!clean)return null;let p;try{p=resolvePath(base,decodeURIComponent(clean))}catch(e){p=resolvePath(base,clean)}
+const u=assetUrl(p);return u?u+hash:null}
+function rewriteCss(css,base){css=css.replace(/url\(\s*(['"]?)([^'")]+)\1\s*\)/gi,(m,q,raw)=>{const u=refUrl(raw,base);return u?'url("'+u+'")':m});
+css=css.replace(/@import\s+(['"])([^'"]+)\1/gi,(m,q,raw)=>{const u=refUrl(raw,base);return u?'@import "'+u+'"':m});return css}
+function buildHtml(p){const f=project.files.get(p);const base=dirOf(p);const doc=new DOMParser().parseFromString(f.text,'text/html');
+doc.querySelectorAll('[src],[href],[poster]').forEach(el=>{['src','href','poster'].forEach(a=>{const v=el.getAttribute(a);if(v==null)return;const u=refUrl(v,base);if(u)el.setAttribute(a,u)})});
+doc.querySelectorAll('[srcset]').forEach(el=>{const ss=el.getAttribute('srcset').split(',').map(part=>{const seg=part.trim().split(/\s+/);const u=refUrl(seg[0],base);if(u)seg[0]=u;return seg.join(' ')}).join(', ');el.setAttribute('srcset',ss)});
+doc.querySelectorAll('style').forEach(st=>{st.textContent=rewriteCss(st.textContent,base)});
+doc.querySelectorAll('[style]').forEach(el=>{el.setAttribute('style',rewriteCss(el.getAttribute('style'),base))});
+return '<!DOCTYPE html>\n'+doc.documentElement.outerHTML}
+return buildHtml(entryPath())}
+let pvKey='';
+function renderPreview(force){const key=entryPath()+'|'+[...project.files.values()].map(f=>f.path+':'+f.size+':'+(f.off?0:1)).join(',');if(!force&&key===pvKey)return;pvKey=key;clearBlobs();$('#pvFrame').srcdoc=previewDoc()}
+function renderChrome(){const c=cfg;const win=$('#appwin'),bar=$('#winbar'),body=$('#winbody'),frame=$('#pvFrame');
+win.classList.toggle('frameless',!c.frame||c.kiosk);bar.style.display=(c.frame&&!c.kiosk)?'flex':'none';
+$('#winTitle').textContent=c.name;$('#winIcon').src=iconCache.url||iconCanvas(32).toDataURL();
+const stage=$('#stage');const availW=stage.clientWidth-30,availH=stage.clientHeight-52;const barH=(c.frame&&!c.kiosk)?34:0;
+const scale=Math.min(availW/c.w,(availH-barH)/c.h,1);
+win.style.width=Math.round(c.w*scale)+'px';win.style.height=Math.round(c.h*scale+barH*scale)+'px';
+body.style.width=Math.round(c.w*scale)+'px';body.style.height=Math.round(c.h*scale)+'px';
+frame.style.width=c.w+'px';frame.style.height=c.h+'px';frame.style.transform='scale('+scale+')';
+$('#rulerTxt').textContent=c.w+' × '+c.h+' px · масштаб '+Math.round(scale*100)+'%';
+$('#pvSize').textContent=c.w+' × '+c.h;
+$('#pvMode').textContent=c.kiosk?'киоск':!c.frame?'без рамки':c.max?'развёрнуто':'обычное окно';
+const badges=[];if(c.aot)badges.push('поверх окон');if(c.kiosk)badges.push('kiosk');if(c.tray)badges.push('трей');if(!c.resize)badges.push('fixed');
+$('#winBadges').innerHTML=badges.map(b=>'<span>'+esc(b)+'</span>').join('')}
+/* ═════════ дерево + код ═════════ */
+function currentTabs(){const t=[];
+if(cfg.targets.electron)t.push(['main.js','Electron · окно'],['package.json','сборка'],['preload.js','мост']);
+if(cfg.targets.neutralino)t.push(['neutralino.config.json','Neutralino']);
+if(cfg.targets.quick)t.push(['Start-App.vbs','быстрый режим']);
+t.push(['README.md','инструкция'],['tree','Дерево ZIP']);return t}
+let vActive='main.js';
+function genText(path){switch(path){case 'main.js':return genMain();case 'package.json':return genPackage();case 'preload.js':return genPreload();case 'neutralino.config.json':return genNeuConfig();case 'Start-App.vbs':return genQuickVbs();case 'README.md':return genReadme();case 'build-win.bat':return genBuildBat();case 'run-dev.bat':return genRunBat();case 'Start-App.bat':return genQuickBat();case 'start-linux.sh':return genQuickSh();default:return ''}}
+function hl(code,path){let s=esc(code);const t=ftype(path);
+if(t==='js'||t==='json'){s=s.replace(/(&quot;.*?&quot;|&#39;.*?&#39;)/g,'<span class="tk-s">$1</span>').replace(/\b(const|let|var|function|return|if|else|require|new|true|false|null|async|await|for|of|try|catch)\b/g,'<span class="tk-k">$1</span>').replace(/\b(\d+(\.\d+)?)\b/g,'<span class="tk-n">$1</span>').replace(/(^|\s)(\/\/[^\n]*)/g,'$1<span class="tk-c">$2</span>')}
+else if(t==='md'){s=s.replace(/^(#{1,3} .*)$/gm,'<span class="tk-f">$1</span>').replace(/(\*\*[^*]+\*\*)/g,'<span class="tk-t">$1</span>').replace(/(`[^`]+`)/g,'<span class="tk-s">$1</span>')}
+else if(path.endsWith('.vbs')||path.endsWith('.bat')){s=s.replace(/^(&#39;.*|REM.*)$/gm,'<span class="tk-c">$1</span>').replace(/(&quot;.*?&quot;)/g,'<span class="tk-s">$1</span>')}
+return s}
+function renderTabs(){const host=$('#vtabs');const tabs=currentTabs();
+if(vActive&&vActive!=='tree'&&!tabs.some(t=>t[0]===vActive)){if(project.files.has(vActive))tabs.unshift([vActive,'файл проекта']);else vActive=tabs[0][0]}
+host.innerHTML=tabs.map(t=>'<button data-v="'+esc(t[0])+'" class="'+(t[0]===vActive?'on':'')+'" title="'+esc(t[1])+'">'+esc(t[0])+'</button>').join('');
+host.querySelectorAll('button').forEach(b=>b.onclick=()=>{vActive=b.dataset.v;renderTabs();renderCode();SND.open()})}
+function renderCode(){const pre=$('#vCode');const pathEl=$('#vPath');const sizeEl=$('#vSize');
+if(vActive==='tree'){pathEl.textContent='структура архива';sizeEl.textContent='';pre.innerHTML=treeHTML();$('#vCopy').style.display='none';return}
+$('#vCopy').style.display='';
+let text=genText(vActive);let label=vActive;
+if(!text&&project.files.has(vActive)){const f=project.files.get(vActive);text=f.text!=null?f.text:'[бинарный файл · '+fmtB(f.size)+']';label='app/'+vActive}
+if(!text)text='// файл появится при выбранной цели сборки';
+pathEl.textContent=label;sizeEl.textContent=fmtB(TE.encode(text).length);
+pre.innerHTML=hl(text,vActive)}
+function treeHTML(){const E=[];for(const f of project.files.values()){if(!f.off)E.push({p:'app/'+f.path,s:f.size,n:false})}
+E.push({p:'assets/icon.ico',s:iconCache.ico?iconCache.ico.length:0,n:true},{p:'assets/icon.png',s:iconCache.png?iconCache.png.length:0,n:true});
+if(cfg.targets.electron)['main.js','preload.js','package.json','build-win.bat','run-dev.bat','.gitignore'].forEach(p=>E.push({p,s:TE.encode(genText(p)||genGitignore()).length,n:true}));
+if(cfg.targets.quick)[['quick-launch/Start-App.vbs',genQuickVbs()],['quick-launch/Start-App.bat',genQuickBat()],['quick-launch/start-linux.sh',genQuickSh()],['quick-launch/README.txt',QUICK_README]].forEach(([p,t])=>E.push({p,s:TE.encode(t).length,n:true}));
+if(cfg.targets.neutralino){E.push({p:'neutralino/neutralino.config.json',s:TE.encode(genNeuConfig()).length,n:true});const sz=[...project.files.values()].reduce((a,f)=>a+(f.off?0:f.size),0)+(iconCache.png?iconCache.png.length:0);E.push({p:'neutralino/app/…',s:sz,n:true});E.push({p:'neutralino/README.txt',s:TE.encode(NEU_README).length,n:true})}
+E.push({p:'README.md',s:TE.encode(genReadme()).length,n:true});
+const dirs={};const lines=['<span class="d">'+esc(slugify(cfg.slug))+'/</span>'];
+E.sort((a,b)=>a.p.localeCompare(b.p));
+for(const e of E){const parts=e.p.split('/');const name=parts.pop();const dir=parts.join('/');
+if(dir&&!dirs[dir]){dirs[dir]=1;lines.push('  <span class="d">'+esc(dir)+'/</span>')}
+lines.push('  '+(dir?'  ':'')+'<span class="f'+(e.n?' new':'')+'">'+esc(name)+'</span>'+(e.s?' <span class="sz">· '+fmtB(e.s)+'</span>':''))}
+return lines.join('\n')}
+/* ═════════ файловая панель ═════════ */
+const FICON={html:['code','var(--orange)'],css:['css','var(--blue)'],js:['js','var(--acid)'],json:['json','var(--cyan)'],svg:['img','var(--mag)'],png:['img','var(--mag)'],md:['file','var(--dim)'],txt:['file','var(--dim)'],bin:['file','var(--mute)']};
+function renderFiles(){const q=($('#fSearch').value||'').trim().toLowerCase();const sort=$('#fSort').value;
+let arr=[...project.files.values()];if(q)arr=arr.filter(f=>f.path.toLowerCase().includes(q));
+arr.sort((a,b)=>sort==='size'?b.size-a.size:sort==='type'?(a.type.localeCompare(b.type)||a.path.localeCompare(b.path)):a.path.localeCompare(b.path));
+const host=$('#fileList');
+host.innerHTML=arr.length?arr.map(f=>{const fi=FICON[f.type]||FICON.bin;const entry=f.path===project.entry;
+return '<div class="frow '+(entry?'entry':'')+' '+(f.off?'off':'')+'" data-p="'+esc(f.path)+'" title="'+esc(f.path)+'"><span class="fic" style="--fc:'+fi[1]+'">'+ic(fi[0])+'</span><span class="fm"><b>'+esc(f.path)+'</b><small>'+fmtB(f.size)+(entry?' · вход':'')+'</small></span>'+(entry?'<span class="star">'+ic('star')+'</span>':'')+'<span class="fa"><button data-act="entry" title="Сделать точкой входа">'+ic('star')+'</button><button data-act="off" title="'+(f.off?'Включить':'Исключить')+'">'+ic(f.off?'eyeoff':'eye')+'</button><button data-act="del" class="del" title="Удалить">'+ic('trash')+'</button></span></div>'}).join(''):'<div style="color:var(--mute);font-size:12px;text-align:center;padding:18px 6px">Файлов нет — кидай HTML выше</div>';
+host.querySelectorAll('.frow').forEach(row=>{const p=row.dataset.p;
+row.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b){vActive=p;renderTabs();renderCode();$$('#fileList .frow').forEach(x=>x.classList.toggle('on',x===row));return}
+const act=b.dataset.act;
+if(act==='entry'){const f=project.files.get(p);if(f.type!=='html'){toast('Точкой входа может быть только HTML','err');return}project.entry=p;project.demo=false;rebuildAll(true);SND.pop();toast('Точка входа: '+p,'ok')}
+if(act==='off'){const f=project.files.get(p);f.off=!f.off;rebuildAll(false);SND.tap()}
+if(act==='del'){const f=project.files.get(p);project.files.delete(p);if(project.entry===p){project.entry=null;detectEntry()}rebuildAll(true);toast('Удалён: '+p,'info',{label:'Отменить',fn:()=>{project.files.set(p,f);if(!project.entry)detectEntry();rebuildAll(true)}})}
+})});
+$('#stFiles').textContent=project.files.size;
+$('#stSize').textContent=fmtB([...project.files.values()].reduce((a,f)=>a+(f.off?0:f.size),0));
+$('#stEntry').textContent=project.entry||'—';
+$('#stTargets').textContent=Object.values(cfg.targets).filter(Boolean).length;
+$('#projChip').textContent=project.demo?'демо':'свой проект';
+$('#projChip').className='chip '+(project.demo?'info':'ok');
+$('#readyChip').textContent=project.files.size?'Проект готов':'Нет HTML';
+$('#readyChip').className='chip '+(project.files.size?'ok':'warn');
+$('#pvChip').textContent=project.entry?'работает':'нет HTML';
+$('#pvChip').className='chip '+(project.entry?'ok':'warn')}
+/* ═════════ загрузка файлов ═════════ */
+const TEXT_EXT=['html','htm','css','js','mjs','json','map','webmanifest','svg','md','txt','xml','csv'];
+function readFile(file,path){return new Promise(res=>{const ext=(file.name.split('.').pop()||'').toLowerCase();const textish=TEXT_EXT.includes(ext)||(file.type||'').startsWith('text/')||/javascript|json|xml|svg/.test(file.type||'');
+const r=new FileReader();r.onload=()=>{addFile(path,textish?r.result:new Uint8Array(r.result));res()};r.onerror=()=>res();
+if(textish)r.readAsText(file);else r.readAsArrayBuffer(file)})}
+let intakeBusy=false;
+async function intakeFiles(list,paths){if(!list.length)return;
+if(intakeBusy){toast('Идёт загрузка — подожди секунду','info');return}
+intakeBusy=true;
+try{
+if(project.demo){project.files.clear();project.entry=null;project.demo=false}
+let ps;
+if(paths)ps=paths.slice();
+else{ps=list.map(f=>f.webkitRelativePath||f.name);const root=ps[0]&&ps[0].split('/')[0];if(ps.length>1&&root&&ps.every(p=>p.startsWith(root+'/')))ps=ps.map(p=>p.slice(root.length+1))}
+let n=0,skip=0;
+for(let i=0;i<list.length;i++){const f=list[i];if(f.size>25*1048576){skip++;continue}await readFile(f,ps[i]);n++}
+if(!project.entry||!project.files.has(project.entry)||project.files.get(project.entry).off)detectEntry();
+rebuildAll(true);SND.ok();
+toast('Загружено файлов: '+n+(skip?' · пропущено (>25 МБ): '+skip:'')+' · вход: '+(project.entry||'нет HTML'),project.entry?'ok':'info')}
+finally{intakeBusy=false}}
+function readAllEntries(dirEntry){return new Promise(res=>{const rd=dirEntry.createReader();const all=[];const step=()=>rd.readEntries(es=>{if(!es.length)return res(all);all.push(...es);step()},()=>res(all));step()})}
+async function walkEntry(entry,prefix,out){if(entry.isFile){const f=await new Promise(r=>entry.file(r,()=>r(null)));if(f)out.push({file:f,path:prefix+entry.name})}
+else if(entry.isDirectory){const kids=await readAllEntries(entry);for(const k of kids)await walkEntry(k,prefix+entry.name+'/',out)}}
+async function intakeDrop(dt){
+/* важно: webkitGetAsEntry вызывается синхронно, до первого await */
+const items=[...(dt.items||[])];const entries=[];
+for(const it of items){if(it.kind==='file'&&it.webkitGetAsEntry){const en=it.webkitGetAsEntry();if(en)entries.push(en)}}
+if(entries.length){const out=[];
+for(const en of entries){if(en.isDirectory){const kids=await readAllEntries(en);for(const k of kids)await walkEntry(k,'',out)}else await walkEntry(en,'',out)}
+if(out.length)return intakeFiles(out.map(o=>o.file),out.map(o=>o.path))}
+const files=[...(dt.files||[])];
+if(files.length)return intakeFiles(files);
+toast('Не удалось прочитать перетащенные файлы','err')}
+/* глобальный drag&drop: работает в любом месте страницы */
+function hasFiles(e){return e.dataTransfer&&[...(e.dataTransfer.types||[])].includes('Files')}
+let dragDepth=0;
+const dropOverlay=$('#dropOverlay');
+function setOverlay(on){dropOverlay.classList.toggle('show',on)}
+window.addEventListener('dragenter',e=>{if(!hasFiles(e))return;e.preventDefault();dragDepth++;setOverlay(true)});
+window.addEventListener('dragover',e=>{if(!hasFiles(e))return;e.preventDefault();try{e.dataTransfer.dropEffect='copy'}catch(_){}});
+window.addEventListener('dragleave',e=>{if(!hasFiles(e))return;dragDepth=Math.max(0,dragDepth-1);if(!dragDepth)setOverlay(false)});
+window.addEventListener('drop',e=>{if(!hasFiles(e))return;e.preventDefault();dragDepth=0;setOverlay(false);$('#drop').classList.remove('over');intakeDrop(e.dataTransfer)});
+window.addEventListener('dragend',()=>{dragDepth=0;setOverlay(false)});
+window.addEventListener('paste',e=>{const fs=[...(e.clipboardData&&e.clipboardData.files||[])];if(fs.length){e.preventDefault();intakeFiles(fs)}});
+/* ═════════ контролы ═════════ */
+function bindRange(id,key){const el=$(id);el.value=cfg[key];
+const paint=()=>{el.style.setProperty('--p',((el.value-el.min)/(el.max-el.min)*100)+'%');const rv=$('#'+key+'Rv');if(rv)rv.textContent=el.value+'px';const vv=$('#'+key+'Val');if(vv)vv.textContent=el.value};
+paint();
+el.addEventListener('input',()=>{cfg[key]=+el.value;paint();renderChrome();scheduleGen();saveCfg()})}
+function bindToggle(id,key){const el=$(id);el.checked=!!cfg[key];el.addEventListener('change',()=>{cfg[key]=el.checked;renderChrome();scheduleGen();saveCfg();SND.tap()})}
+function bindText(id,key,after){const el=$(id);el.value=cfg[key];el.addEventListener('input',()=>{cfg[key]=el.value;if(after)after();renderChrome();scheduleGen();saveCfg()})}
+let genT=null;function scheduleGen(){clearTimeout(genT);genT=setTimeout(()=>{renderTabs();renderCode();renderFiles();ensureIcon()},180)}
+function syncControls(){$('#cName').value=cfg.name;$('#cSlug').value=cfg.slug;$('#cVer').value=cfg.ver;$('#cAuthor').value=cfg.author;$('#cDesc').value=cfg.desc;
+$('#cW').value=cfg.w;$('#cH').value=cfg.h;$('#cMinW').value=cfg.minW;$('#cMinH').value=cfg.minH;
+$('#wRv').textContent=cfg.w+'px';$('#hRv').textContent=cfg.h+'px';$('#wVal').textContent=cfg.w;$('#hVal').textContent=cfg.h;
+['cW','cH'].forEach(id=>{const el=$('#'+id);el.style.setProperty('--p',((el.value-el.min)/(el.max-el.min)*100)+'%')});
+const map={cResize:'resize',cFrame:'frame',cMax:'max',cKiosk:'kiosk',cAot:'aot',cSingle:'single',cExt:'ext',cDev:'dev',cTray:'tray',cAuto:'auto',cGpu:'gpu'};
+for(const id in map)$('#'+id).checked=!!cfg[map[id]];
+$('#cIconStyle').value=cfg.iconStyle;$('#cLetter').value=cfg.letter;
+$$('#accPick button').forEach(b=>b.classList.toggle('on',b.dataset.a===cfg.accent));
+const acu=$('#accCustom');if(acu)acu.value=cfg.accent;
+$$('.target').forEach(t=>t.classList.toggle('on',!!cfg.targets[t.dataset.t]));
+document.documentElement.style.setProperty('--acc',cfg.accent);document.documentElement.style.setProperty('--acc2',shiftHue(cfg.accent));
+$('#nameLen').textContent=cfg.name.length+'/40'}
+function rebuildAll(forcePreview){renderFiles();renderChrome();renderTabs();renderCode();if(forcePreview)renderPreview(true);ensureIcon();saveCfg()}
+/* ═════════ инструкции ═════════ */
+const BUILD={
+electron:[
+{t:'Установи Node.js (один раз)',d:'Скачай LTS-версию с nodejs.org и установи «Далее → Далее». Это тулчейн, который превратит проект в exe.',cmd:'node -v'},
+{t:'Распакуй архив',d:'Путь без пробелов и кириллицы, например C:\\neko. Внутри — твой HTML, main.js, иконка и скрипты.'},
+{t:'Запусти сборку',d:'Двойной клик по build-win.bat — он сам поставит electron и electron-builder и соберёт обе версии exe.',cmd:'build-win.bat'},
+{t:'Забери .exe',d:'В папке dist/ — Portable (запускается сразу) и Setup (установщик с ярлыками). Проверка без сборки: run-dev.bat.',cmd:'npm run dist'}],
+neutralino:[
+{t:'Поставь neu CLI',d:'Neutralino использует системный WebView2, поэтому exe весит ~3 МБ вместо ~95.',cmd:'npm install -g @neutralinojs/neu'},
+{t:'Скачай бинарники',d:'В папке neutralino из архива. Команда скачает рантайм под твою ОС.',cmd:'cd neutralino && neu update'},
+{t:'Проверь окно',d:'Откроется твоё приложение в лёгком нативном окне.',cmd:'neu run'},
+{t:'Собери exe',d:'Готовый бинарник появится в neutralino/dist/. Ресурсы упакованы в resources.neu рядом.',cmd:'neu build'}],
+quick:[
+{t:'Ничего не устанавливай',d:'Быстрый режим использует Edge или Chrome, которые уже есть в Windows 10/11.'},
+{t:'Двойной клик',d:'Открой quick-launch/Start-App.vbs — приложение откроется отдельным окном без адресной строки и вкладок, со своим профилем.',cmd:'quick-launch\\Start-App.vbs'},
+{t:'Ярлык на рабочий стол',d:'ПКМ по Start-App.vbs → «Отправить → Рабочий стол». Иконку можно сменить на assets/icon.ico.'},
+{t:'Честная граница',d:'Это оконный режим браузера, а не отдельный exe. Нужен настоящий исполняемый файл — используй цель Electron или Neutralino.'}]};
+function renderBuild(key){const host=$('#buildSteps');host.innerHTML=BUILD[key].map((s,i)=>'<div class="step"><span class="sn"><span>'+(i+1)+'</span></span><div class="sm"><b>'+esc(s.t)+'</b><p>'+esc(s.d)+'</p>'+(s.cmd?'<div class="cmd"><code>'+esc(s.cmd)+'</code><button data-cmd="'+esc(s.cmd)+'" title="Копировать">'+ic('copy')+'</button></div>':'')+'</div></div>').join('');
+host.querySelectorAll('[data-cmd]').forEach(b=>b.onclick=()=>copyText(b.dataset.cmd))}
+/* ═════════ инициализация ═════════ */
+function init(){
+/* акценты */
+$('#accPick').innerHTML=ACCENTS.map(a=>'<button data-a="'+a+'" style="--c:'+a+';background:'+a+'" title="'+a+'"></button>').join('')+'<input type="color" id="accCustom" value="'+cfg.accent+'" title="Свой цвет">';
+$$('#accPick button').forEach(b=>b.onclick=()=>{cfg.accent=b.dataset.a;iconCache.custom=null;iconCache.key=null;syncControls();renderChrome();ensureIcon();scheduleGen();SND.pop()});
+$('#accCustom').oninput=e=>{cfg.accent=e.target.value;iconCache.custom=null;iconCache.key=null;syncControls();renderChrome();ensureIcon();scheduleGen()};
+/* тексты */
+bindText('#cName','name',()=>{$('#nameLen').textContent=cfg.name.length+'/40'});
+bindText('#cSlug','slug');$('#cSlug').addEventListener('blur',()=>{cfg.slug=slugify(cfg.slug);$('#cSlug').value=cfg.slug;scheduleGen();saveCfg()});
+bindText('#cVer','ver');bindText('#cAuthor','author');bindText('#cDesc','desc');
+bindText('#cLetter','letter',()=>{iconCache.key=null;ensureIcon()});
+$('#cIconStyle').onchange=e=>{cfg.iconStyle=e.target.value;iconCache.key=null;ensureIcon();scheduleGen();SND.pop()};
+/* ranges */
+bindRange('#cW','w');bindRange('#cH','h');
+$('#cMinW').oninput=e=>{cfg.minW=clamp(+e.target.value||240,240,1600);scheduleGen();saveCfg()};
+$('#cMinH').oninput=e=>{cfg.minH=clamp(+e.target.value||200,200,1200);scheduleGen();saveCfg()};
+/* toggles */
+[['#cResize','resize'],['#cFrame','frame'],['#cMax','max'],['#cKiosk','kiosk'],['#cAot','aot'],['#cSingle','single'],['#cExt','ext'],['#cDev','dev'],['#cTray','tray'],['#cAuto','auto'],['#cGpu','gpu']].forEach(p=>bindToggle(p[0],p[1]));
+/* пресеты */
+$('#cPreset').onchange=e=>{const v=e.target.value;if(!v)return;const P={messenger:{w:1180,h:780,minW:900,minH:600,frame:true,resize:true,kiosk:false,aot:false,max:false},compact:{w:430,h:680,minW:360,minH:520,frame:true,resize:true,kiosk:false,aot:false,max:false},kiosk:{w:1280,h:800,minW:800,minH:600,frame:false,resize:false,kiosk:true,aot:true,max:true},widget:{w:380,h:560,minW:300,minH:400,frame:false,resize:true,kiosk:false,aot:true,max:false}}[v];
+Object.assign(cfg,P);syncControls();renderChrome();scheduleGen();saveCfg();SND.pop();toast('Пресет применён: '+e.target.selectedOptions[0].textContent,'ok')};
+/* targets */
+$$('.target').forEach(t=>t.onclick=()=>{const k=t.dataset.t;const on=!cfg.targets[k];const any=Object.values(cfg.targets).filter(Boolean).length;if(!on&&any<=1){toast('Оставь хотя бы одну цель сборки','err');return}cfg.targets[k]=on;t.classList.toggle('on',on);renderFiles();renderTabs();renderCode();saveCfg();SND.tap()});
+/* dropzone: клик и локальная подсветка (сам приём файлов — на window) */
+const drop=$('#drop');
+drop.onclick=()=>$('#filePick').click();
+drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#filePick').click()}};
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{if(hasFiles(e)){e.preventDefault();drop.classList.add('over')}}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
+$('#filePick').onchange=e=>{intakeFiles([...e.target.files]);e.target.value=''};
+$('#dirPick').onchange=e=>{intakeFiles([...e.target.files]);e.target.value=''};
+$('#pickFiles').onclick=()=>$('#filePick').click();
+$('#pickDir').onclick=()=>$('#dirPick').click();
+$('#loadDemo').onclick=loadDemo;
+$('#clearProj').onclick=()=>{if(!project.files.size)return;const snap=new Map(project.files),se=project.entry,sd=project.demo;project.files.clear();project.entry=null;project.demo=false;rebuildAll(true);toast('Проект очищен','info',{label:'Отменить',fn:()=>{project.files=snap;project.entry=se;project.demo=sd;rebuildAll(true)}})};
+$('#fSearch').oninput=renderFiles;$('#fSort').onchange=renderFiles;
+/* icon upload */
+$('#iconUpload').onclick=()=>$('#iconPick').click();
+$('#iconPick').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const u=URL.createObjectURL(f);const img=new Image();img.onload=()=>{iconCache.custom=img;iconCache.key=null;ensureIcon();scheduleGen();toast('Своя иконка применена — .ico пересобран','ok');URL.revokeObjectURL(u)};img.onerror=()=>{toast('Не удалось прочитать изображение','err');URL.revokeObjectURL(u)};img.src=u};
+/* preview */
+$('#pvReload').onclick=()=>{renderPreview(true);SND.open();toast('Превью перезапущено','info')};
+$('#pvPop').onclick=()=>{const w=window.open('','_blank','width='+Math.min(cfg.w,screen.availWidth-60)+',height='+Math.min(cfg.h,screen.availHeight-80));if(!w){toast('Браузер заблокировал окно — разреши pop-up','err');return}const html=previewDoc();w.document.open();w.document.write(html);w.document.close();w.document.title=cfg.name;SND.open()};
+/* viewer */
+$('#vCopy').onclick=()=>{const t=$('#vCode').textContent;copyText(t)};
+/* export */
+$('#dlZip').onclick=downloadZip;$('#navDownload').onclick=downloadZip;$('#dlFolder').onclick=exportFolder;
+/* random / reset */
+$('#randBtn').onclick=()=>{const names=['NEKO App','Night Panel','Paw Desk','Neko Studio','Midnight Hub','Forge Lab','Orbit Desk','Signal Deck'];cfg.name=names[Math.floor(Math.random()*names.length)];cfg.slug=slugify(cfg.name);cfg.accent=ACCENTS[Math.floor(Math.random()*ACCENTS.length)];cfg.letter=cfg.name[0];cfg.iconStyle=['mono','paw','ears','bolt'][Math.floor(Math.random()*4)];cfg.w=clamp(Math.round((900+Math.random()*700)/10)*10,360,1920);cfg.h=clamp(Math.round((600+Math.random()*400)/10)*10,300,1200);iconCache.custom=null;iconCache.key=null;$('#cPreset').value='';syncControls();renderChrome();scheduleGen();ensureIcon();saveCfg();SND.pop();toast('Случайный стиль: '+cfg.name,'ok')};
+$('#resetBtn').onclick=()=>{const keep=cfg.targets;cfg={...DEF,targets:{...keep}};iconCache.custom=null;iconCache.key=null;$('#cPreset').value='';syncControls();renderChrome();renderPreview(false);scheduleGen();ensureIcon();saveCfg();SND.pop();toast('Параметры сброшены к стандартным','info')};
+/* sound */
+const sb=$('#sndBtn');const paintSnd=()=>{sb.classList.toggle('off',!sndOn);sb.classList.toggle('on',sndOn);sb.title='Звук: '+(sndOn?'вкл':'выкл')};paintSnd();
+sb.onclick=()=>{sndOn=!sndOn;localStorage.setItem('forgeSnd',sndOn?'1':'0');paintSnd();if(sndOn)SND.ok();toast(sndOn?'Звук включён':'Звук выключен','info')};
+/* build tabs */
+$$('.build-tabs button').forEach(b=>b.onclick=()=>{$$('.build-tabs button').forEach(x=>x.classList.toggle('on',x===b));renderBuild(b.dataset.b);SND.open()});
+renderBuild('electron');
+/* scrollspy + reveal */
+const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){$$('.nav-links a').forEach(a=>a.classList.toggle('on',a.dataset.nav===e.target.id))}})},{rootMargin:'-40% 0px -55% 0px'});
+['forge','build','faq'].forEach(id=>spy.observe($('#'+id)));
+const rev=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rev.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>rev.observe(el));
+/* resize */
+window.addEventListener('resize',debounce(renderChrome,150));
+/* clock */
+setInterval(()=>{const d=new Date();$('#footClock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')},1000);
+/* старт */
+syncControls();loadDemo();renderPreview(true);renderChrome();
+document.fonts&&document.fonts.ready.then(()=>{iconCache.key=null;ensureIcon()});
+}
+init();
+</script>
+</body>
+</html>
