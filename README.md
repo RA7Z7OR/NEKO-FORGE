@@ -1,72 +1,86 @@
 # NEKO FORGE
 
 <p align="center">
-  <strong>Turn a website into a desktop app.</strong><br>
-  Package HTML projects for Windows — right from your browser.
+  <strong>Turn HTML projects into desktop applications.</strong><br>
+  Build your Windows app project from a simple browser-based workspace.
 </p>
 
 <p align="center">
-  <a href="https://github.com/RA7Z7OR/NEKO-FORGE"><img alt="Repository" src="https://img.shields.io/badge/GitHub-NEKO--FORGE-181717?logo=github"></a>
-  <img alt="Platform" src="https://img.shields.io/badge/platform-Windows-0078D4?logo=windows">
+  <a href="https://github.com/RA7Z7OR/NEKO-FORGE"><img alt="GitHub repository" src="https://img.shields.io/badge/GitHub-NEKO--FORGE-181717?logo=github"></a>
+  <img alt="Platform" src="https://img.shields.io/badge/target-Windows-0078D4?logo=windows">
   <img alt="Interface" src="https://img.shields.io/badge/interface-browser--based-7C3AED">
+  <img alt="Status" src="https://img.shields.io/badge/status-complete-2ea44f">
 </p>
 
 ---
 
-## Overview
+## About
 
-**NEKO FORGE** is a browser-based utility for turning HTML files and website folders into desktop application projects. Configure the app window, choose a packaging target, and export the files needed to continue building on your computer.
+**NEKO FORGE** is a browser-based tool for turning HTML files and website folders into desktop application projects. It brings the setup process into one interface: import your web project, configure the app window, choose a target, and export the generated project.
 
-The interface uses a dark, workshop-inspired design with warm amber accents.
+Designed with a dark workshop-style interface and warm amber accents.
 
-## What it can do
+## Features
 
-| Capability | Description |
-| --- | --- |
-| Import | Load an HTML file or a folder containing a website |
-| Window setup | Configure the desktop window and application behavior |
-| Electron | Prepare an Electron project with Windows portable and NSIS installer build options |
-| Neutralino | Prepare a lightweight Neutralino project |
-| Browser app mode | Use Edge or Chrome app-style launching where supported |
-| App icon | Set an application icon from an `.ico` file |
-| Export | Download the generated project as a ZIP with build scripts |
+- **Import websites** — load a standalone HTML file or a folder containing a website.
+- **Configure the window** — adjust available window and application behavior settings.
+- **Electron output** — prepare an Electron project with Windows portable executable and NSIS installer build options.
+- **Neutralino output** — prepare a lightweight Neutralino project.
+- **Browser app mode** — launch a website in an app-style window through Microsoft Edge or Google Chrome where supported.
+- **Custom icon** — use an `.ico` file for the application icon.
+- **Export project** — package the generated project and build scripts into a ZIP archive.
 
-## Getting started
+## Quick start
 
-1. Download or clone this repository.
-2. Open `index.html` in a modern desktop browser.
-3. Import your HTML file or website folder.
-4. Select a target and adjust the available settings.
-5. Export the generated project.
-6. Follow the build instructions included in the exported project.
+1. Open the [NEKO FORGE repository](https://github.com/RA7Z7OR/NEKO-FORGE).
+2. Download `index.html` (or clone the repository).
+3. Open `index.html` in a modern desktop browser.
+4. Import your HTML file or website folder.
+5. Choose the output target and configure the available options.
+6. Export the project and follow the instructions included with the generated files.
 
-> **Note:** NEKO FORGE prepares project files. Building a Windows executable may require the relevant runtime, build tools, and dependencies on your computer.
+For more details, see the [User guide](docs/USER_GUIDE.md).
 
 ## Privacy
 
-NEKO FORGE is designed to process imported files locally in your browser. The app's interface states that files are not uploaded to a server. For sensitive projects, inspect the source and verify the behavior in your own environment before use.
+NEKO FORGE is designed to process imported files locally in the browser. The application indicates that files are not uploaded to a server. If you are handling sensitive material, review the source code and verify the behavior in your own environment.
 
-## Repository layout
+## Documentation
 
-```text
-NEKO-FORGE/
-├── index.html       # Browser application
-├── README.md        # Project documentation
-└── .gitignore       # Common local build/editor exclusions
-```
+- [User guide](docs/USER_GUIDE.md) — importing a project, configuring options, and exporting.
+- [Build notes](docs/BUILD_NOTES.md) — what to expect from the generated project and build process.
+- [Changelog](CHANGELOG.md) — project documentation history.
+- [Contributing](CONTRIBUTING.md) — how to report issues and suggest improvements.
 
 ## Project status
 
-This repository currently contains the browser application. The project structure and documentation can grow as packaging templates, automated tests, and build workflows are added.
+NEKO FORGE is a completed, working project. This repository contains the browser application and its supporting documentation.
 
-## Contributing
+## Repository structure
 
-Issues and suggestions are welcome. When reporting a problem, include:
-- What you were trying to do
-- The packaging target you selected
-- What happened and what you expected
-- Browser and operating system versions
+```text
+NEKO-FORGE/
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── bug_report.md
+│   │   └── feature_request.md
+│   └── pull_request_template.md
+├── assets/
+│   └── README.md
+├── docs/
+│   ├── BUILD_NOTES.md
+│   └── USER_GUIDE.md
+├── .gitignore
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── README.md
+└── index.html
+```
+
+## Feedback
+
+Found a bug or have an idea? Please open an issue using one of the repository's issue templates.
 
 ## License
 
-No open-source license has been added yet. Until a license is provided, the source remains subject to the default copyright rules; please do not assume permission to reuse, modify, or redistribute it.
+No license has been selected for this repository yet. Until a license is added, the project remains under default copyright protection. Please do not assume permission to reuse, modify, or redistribute the code.
